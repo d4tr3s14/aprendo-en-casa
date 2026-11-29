@@ -205,6 +205,17 @@
       "fecha": "2026-10-20"
     },
     {
+      "id": "len-la-cuncuna-filomena",
+      "titulo": "La cuncuna Filomena",
+      "curso": "1-basico",
+      "semestre": 2,
+      "asignatura": "lenguaje",
+      "objetivo": "Preparar la prueba de lectura domiciliaria de «La cuncuna Filomena» (Gisela Hertling): el libro interactivo que narra cada página y marca las palabras, la historia resumida en ocho partes, autora, ilustradora y personajes, inicio, transformación y viaje al Sol, palabras nuevas, verdadero o falso, secuencia de la historia y de la canción, sílabas con d, b y l, y respuestas orales de opinión.",
+      "archivo": "1-basico/semestre-2/lenguaje/la-cuncuna-filomena.html",
+      "emoji": "🐛",
+      "fecha": "2026-11-29"
+    },
+    {
       "id": "ing-my-menu-practica",
       "titulo": "My Menu · Practico mi presentación",
       "curso": "1-basico",

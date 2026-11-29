@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<title>La cuncuna Filomena · Preparo mi prueba de lectura</title>
+<style>
+/* tokens y base común: bloque generado más abajo (diseno/). Componentes: DESIGN.md §5
+   Misma estructura que «Sapo y Sepo son amigos»: portada con misiones, libro, juego y cierre. */
+*{box-sizing:border-box}
+html,body{margin:0;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit}
+.marco{max-width:540px;margin:0 auto;padding:0 16px 32px}
+.marco.ancho{max-width:1080px}
+[hidden]{display:none!important}
+
+/* barra superior: fija, borde inferior de 1px */
+.barra{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+  margin:0 -16px 16px;padding:8px 16px;background:var(--bg-page);border-bottom:1px solid var(--border-primary);
+}
+.barra .esp{flex:1}
+/* botón secundario */
+.chip{
+  font:500 var(--fs-meta)/1 var(--font-ui);border:1px solid var(--border-primary);border-radius:var(--r-xs);
+  padding:0 14px;min-height:var(--toque);display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  background:var(--bg-elevated);color:var(--text-primary);box-shadow:var(--shadow-L1);cursor:pointer;touch-action:manipulation;
+  transition:background var(--t-rapida);
+}
+.chip:hover{background:var(--tint-strong)}
+.chip[aria-pressed="false"]{background:transparent;box-shadow:none;color:var(--text-secondary)}
+/* contador de estrellas: chip pill */
+.contador{min-height:36px;border-radius:var(--r-pill);background:transparent;box-shadow:none}
+.contador.salta{animation:resalta 1s ease-out}
+@keyframes resalta{0%{background:var(--accent-tint);border-color:var(--accent)}100%{background:transparent}}
+
+/* botones: primario (button-neutral) y secundario */
+.btn{
+  font:500 1.125rem/1.2 var(--font-ui);border:1px solid transparent;border-radius:var(--r-sm);padding:0 20px;min-height:var(--toque-respuesta);
+  background:var(--button-neutral);color:var(--button-neutral-text);cursor:pointer;touch-action:manipulation;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:opacity var(--t-rapida),background var(--t-rapida);
+}
+.btn:hover{opacity:.9}
+.btn:active{opacity:.8}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.hoja{background:var(--button-neutral);color:var(--button-neutral-text)}
+.btn.agua{background:var(--bg-elevated);color:var(--text-primary);border-color:var(--border-primary);box-shadow:var(--shadow-L1)}
+.btn.agua:hover{opacity:1;background:var(--tint-strong)}
+.btn.coral{background:transparent;color:var(--red);border-color:var(--border-primary)}
+.btn.coral:hover{opacity:1;background:var(--red-tint)}
+.btn.ancho{width:100%}
+
+/* portada */
+.portada h1{font:500 var(--fs-display)/1.05 var(--font-ui);letter-spacing:-.02em;margin:8px 0 6px;color:var(--text-strong)}
+.portada .sub{font-size:var(--fs-body);margin:0 0 12px;color:var(--text-secondary)}
+.leer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.leer .btn:first-child{grid-column:1 / -1;min-height:64px;font-size:1.25rem}
+/* la cuncuna que crece: un anillo por cada misión terminada */
+.cuncuna{
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:0 0 12px;padding:10px 12px;
+  border:1px solid var(--border-primary);border-radius:var(--r-lg);background:var(--bg-elevated);box-shadow:var(--shadow-L1);
+}
+.cuncuna .cabeza-c{font-size:1.8rem;line-height:1;margin-right:2px}
+.cuncuna .anillo{width:17px;height:17px;border-radius:9999px;border:1px dashed var(--border-hover);background:transparent}
+.cuncuna .anillo.ok{border:1px solid var(--green);background:var(--green)}
+.cuncuna .cuenta-c{margin-left:auto;font:500 var(--fs-meta)/1 var(--font-mono);color:var(--text-secondary)}
+.misiones{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px;padding:8px;border-radius:var(--r-lg);background:var(--bg-wash);box-shadow:var(--shadow-ring)}
+.cuadro{
+  position:relative;border:1px solid var(--border-primary);border-radius:var(--r-sm);min-height:124px;padding:12px 8px 10px;
+  cursor:pointer;touch-action:manipulation;background:var(--bg-elevated);color:var(--text-primary);box-shadow:var(--shadow-L1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+  transition:border-color var(--t-rapida);
+}
+.cuadro:hover{border-color:var(--border-hover)}
+.cuadro:active{background:var(--tint-faint)}
+.cuadro .emo{font-size:2.4rem;line-height:1}
+.cuadro .nom,.cuadro .est{display:block}
+.cuadro .nom{font:500 var(--fs-label)/1.2 var(--font-ui)}
+.cuadro .est{font-size:var(--fs-meta);color:var(--text-secondary)}
+/* misión terminada: borde verde y estado con punto */
+.cuadro.hecho{border-color:var(--green);background:var(--green-tint)}
+.cuadro.hecho .est{display:inline-flex;align-items:center;gap:6px;color:var(--text-primary)}
+.cuadro.hecho .est::before{content:"";width:8px;height:8px;border-radius:9999px;background:var(--green)}
+.cuadro.largo{grid-column:1 / -1;min-height:96px;flex-direction:row;gap:12px}
+.trofeo{
+  margin:0 0 12px;padding:16px;border-radius:var(--r-lg);text-align:center;
+  background:var(--bg-elevated);border:1px solid var(--green);box-shadow:var(--shadow-L1);
+}
+.trofeo .emo{font-size:3.4rem;line-height:1}
+.trofeo h2{font:500 var(--fs-title)/1.25 var(--font-ui);margin:6px 0 0}
+.trofeo p{margin:6px 0 0}
+.pie{margin-top:20px;font-size:var(--fs-meta);color:var(--text-secondary);text-align:center}
+/* destructivo: texto rojo, hover red-tint */
+.linkbtn{background:none;border:0;border-radius:var(--r-xs);padding:0 10px;color:var(--red);font-size:var(--fs-meta);cursor:pointer;min-height:44px;transition:background var(--t-rapida)}
+.linkbtn:hover{background:var(--red-tint)}
+
+/* juego */
+.cabeza{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cabeza h2{font:500 var(--fs-title)/1.25 var(--font-ui);margin:0;flex:1}
+/* progreso: puntos de estado */
+.puntos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.puntos i{width:8px;height:8px;border-radius:9999px;background:var(--tint-strong);display:block}
+.puntos i.ok{background:var(--green)}
+.puntos i.ya{background:var(--accent)}
+.tarjeta{background:var(--bg-elevated);border:1px solid var(--border-primary);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-L1)}
+.pregunta{display:flex;gap:12px;align-items:center}
+.pregunta .grande{font-size:3.2rem;line-height:1;flex:none}
+.pregunta p{font:500 var(--fs-title)/1.3 var(--font-ui);margin:0}
+/* botón de ícono */
+.oir{
+  flex:none;width:var(--toque);height:var(--toque);border-radius:var(--r-xs);border:1px solid var(--border-primary);
+  background:var(--bg-elevated);font-size:1.3rem;box-shadow:var(--shadow-L1);cursor:pointer;transition:background var(--t-rapida);
+}
+.oir:hover{background:var(--tint-strong)}
+.opciones{display:grid;gap:8px;margin-top:14px}
+.op{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:1px solid var(--border-primary);border-radius:var(--r-sm);
+  padding:10px 14px;text-align:left;background:var(--bg-elevated);color:var(--text-primary);font:500 var(--fs-label)/1.3 var(--font-ui);
+  box-shadow:var(--shadow-L1);cursor:pointer;touch-action:manipulation;transition:background var(--t-rapida),border-color var(--t-rapida);
+}
+.op:hover{border-color:var(--border-hover)}
+.op:active{background:var(--tint-faint)}
+.op .e{font-size:2.1rem;line-height:1;flex:none;width:48px;text-align:center}
+.op.solo{justify-content:center;text-align:center;font-size:1.25rem}
+.op.bien{background:var(--green-tint);border-color:var(--green)}
+.op.no{opacity:.4;text-decoration:line-through;cursor:default;box-shadow:none}
+.op.pistaluz{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.vf{grid-template-columns:1fr 1fr}
+.vf .op{flex-direction:column;justify-content:center;text-align:center;min-height:104px}
+.vf .op .e{font-size:2.4rem;width:auto}
+
+/* aviso: tarjeta con punto de estado (verde = dato, naranja = casi) */
+.aviso{
+  position:relative;margin-top:14px;border-radius:var(--r-sm);padding:12px 14px 12px 32px;
+  font-weight:500;font-size:var(--fs-body);line-height:1.4;
+  background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-primary);box-shadow:var(--shadow-L1);
+}
+.aviso::before{content:"";position:absolute;left:14px;top:19px;width:8px;height:8px;border-radius:9999px;background:var(--green)}
+.aviso.dato b{display:block;font:500 var(--fs-title)/1.3 var(--font-ui);color:var(--text-strong)}
+.aviso.casi::before{background:var(--orange)}
+.aviso.info::before{background:var(--accent)}
+.acciones{display:flex;gap:8px;margin-top:14px}
+.acciones .btn{flex:1}
+
+/* sílabas */
+.huecos{display:flex;justify-content:center;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.hueco{
+  min-width:70px;height:64px;border-radius:var(--r-sm);border:1px dashed var(--border-hover);
+  display:flex;align-items:center;justify-content:center;font:500 1.8rem/1 var(--font-ui);padding:0 8px;color:var(--text-primary);
+}
+.hueco.lleno{border:1px solid var(--green);background:var(--green-tint)}
+.banco{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.sil{
+  min-width:84px;min-height:68px;border:1px solid var(--border-primary);border-radius:var(--r-sm);
+  background:var(--bg-elevated);color:var(--text-primary);font:500 1.8rem/1 var(--font-ui);
+  box-shadow:var(--shadow-L1);cursor:pointer;touch-action:manipulation;transition:background var(--t-rapida),border-color var(--t-rapida);
+}
+.sil:hover{border-color:var(--border-hover)}
+.sil:active{background:var(--tint-faint)}
+.sil:disabled{opacity:.25;cursor:default}
+
+/* orden */
+.fila{display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:4px;margin:4px 0 12px}
+.fila span{
+  aspect-ratio:1;border-radius:var(--r-xs);border:1px dashed var(--border-hover);
+  display:flex;align-items:center;justify-content:center;font:500 1.1rem/1 var(--font-mono);color:var(--text-tertiary);
+}
+.fila span.lleno{border:1px solid var(--border-primary);background:var(--bg-elevated);font-size:1.3rem}
+.escenas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.escena{position:relative}
+.escena .op{flex-direction:column;justify-content:center;text-align:center;min-height:128px;font-size:var(--fs-meta);line-height:1.3;padding:10px 8px 12px}
+.escena .op .e{font-size:2.4rem;width:auto}
+.escena .mini{
+  position:absolute;top:4px;right:4px;width:40px;height:40px;border-radius:var(--r-xs);border:0;
+  background:transparent;font-size:1.1rem;cursor:pointer;transition:background var(--t-rapida);
+}
+.escena .mini:hover{background:var(--tint-strong)}
+.escena.usada{visibility:hidden}
+
+/* la historia resumida */
+/* una sola fila que se desliza: así la página y sus botones caben en el iPhone */
+.capitulos{display:flex;gap:6px;margin:0 -16px 12px;padding:0 16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.capitulos::-webkit-scrollbar{display:none}
+.capchip{
+  flex:none;
+  min-height:40px;padding:0 10px;border-radius:var(--r-pill);border:1px solid var(--border-primary);
+  background:transparent;color:var(--text-secondary);font:500 var(--fs-meta)/1 var(--font-ui);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:background var(--t-rapida);
+}
+.capchip:hover{background:var(--tint-strong)}
+.capchip[aria-current="true"]{border-color:var(--accent);background:var(--accent-tint);color:var(--text-primary)}
+.capchip.visto::after{content:"";width:6px;height:6px;border-radius:9999px;background:var(--green);margin-left:2px}
+.escenario{
+  background:var(--tint-faint);border:1px solid var(--border-secondary);border-radius:var(--r-sm);min-height:150px;
+  display:flex;align-items:center;justify-content:center;font-size:4rem;line-height:1.1;gap:6px;flex-wrap:wrap;padding:12px;text-align:center;
+}
+.pagina{margin:10px 0 4px;font:500 var(--fs-meta)/1.3 var(--font-mono);color:var(--text-secondary)}
+.relato{font-size:1.25rem;line-height:1.6;margin:0}
+.relato span,.texto-libro span{border-radius:4px;padding:0 1px;transition:background var(--t-rapida)}
+.relato span.leyendo,.texto-libro span.leyendo{background:var(--accent-tint);color:var(--text-strong);box-shadow:0 0 0 2px var(--accent-tint)}
+.aclara{font-size:var(--fs-meta);color:var(--text-secondary);margin:12px 0 0;text-align:center}
+.acciones .btn.chico{flex:0 0 64px;padding:0;font-size:1.4rem}
+.acciones .btn{white-space:nowrap}
+
+/* ================= el libro interactivo =================
+   Las páginas, el texto y la voz vienen del archivo del libro que se carga en
+   este dispositivo (no están en el repositorio: el libro tiene derechos de autor). */
+.vacio p{margin:0 0 12px;line-height:1.5}
+.vacio .btn{margin-top:4px}
+.vacio ol{margin:0 0 12px;padding-left:22px;line-height:1.5}
+.nota{font-size:var(--fs-meta);color:var(--text-secondary)}
+.lector{display:grid;gap:10px}
+.hojaLibro{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  --alto:max(240px,calc(76vh - 330px));
+  min-height:var(--alto);background:var(--bg-elevated);border:1px solid var(--border-primary);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-L1);overflow:hidden;cursor:pointer;touch-action:pan-y;
+}
+@supports (height:100dvh){ .hojaLibro{--alto:max(240px,calc(76dvh - 330px))} }
+.hojaLibro img{display:block;max-width:100%;max-height:var(--alto);width:auto;height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.hojaLibro .cargando{font-size:var(--fs-meta);color:var(--text-secondary)}
+/* flechas sobre la página: indican que se puede tocar a cada lado */
+.hojaLibro .lado{position:absolute;top:50%;transform:translateY(-50%);font-size:1.4rem;opacity:.45;pointer-events:none}
+.hojaLibro .lado.izq{left:6px}
+.hojaLibro .lado.der{right:6px}
+.texto-libro{
+  position:relative;margin:0;padding:12px 14px;border:1px solid var(--border-primary);border-radius:var(--r-lg);background:var(--bg-elevated);
+  box-shadow:var(--shadow-L1);font-size:1.25rem;line-height:1.6;max-height:24vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+@supports (height:100dvh){ .texto-libro{max-height:24dvh} }
+#pLibro .cabeza .pagina{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.texto-libro p{margin:0 0 .45em}
+.texto-libro p:last-child{margin-bottom:0}
+.texto-libro p.verso{font-style:italic;margin:0 0 0 1.2em}
+.texto-libro p.verso + p:not(.verso){margin-top:.45em}
+.texto-libro .sin{color:var(--text-secondary);font-size:var(--fs-body);font-style:normal}
+.controles{display:flex;gap:8px;align-items:center}
+.controles .btn{flex:1}
+.controles .btn.chico{flex:0 0 64px;padding:0;font-size:1.4rem}
+.ajustes{display:flex;gap:8px;flex-wrap:wrap}
+.ajustes .chip{flex:1;justify-content:center}
+.chip[aria-pressed="true"].modo{border-color:var(--accent);background:var(--accent-tint)}
+.adultos{margin-top:16px;border:1px solid var(--border-primary);border-radius:var(--r-sm);padding:0 14px;background:var(--bg-elevated)}
+.adultos summary{min-height:var(--toque);display:flex;align-items:center;cursor:pointer;font:500 var(--fs-label)/1.2 var(--font-ui)}
+.adultos[open]{padding-bottom:14px}
+.adultos .btn{margin-top:8px}
+/* iPad horizontal o computador: página a la izquierda, texto a la derecha */
+@media (min-width:820px){
+  .lector{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+  .lector .hojaLibro{--alto:min(calc(100vh - 200px),760px);grid-row:span 3}
+  @supports (height:100dvh){ .lector .hojaLibro{--alto:min(calc(100dvh - 200px),760px)} }
+  .texto-libro{max-height:none;font-size:1.45rem}
+}
+
+/* final */
+.final{text-align:center}
+.final .lamina{font-size:5rem;line-height:1;margin:8px auto;width:140px;height:140px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;background:var(--tint-faint);border:1px solid var(--border-primary)}
+.final h2{font:500 var(--fs-display)/1.1 var(--font-ui);letter-spacing:-.02em;margin:10px 0 4px;color:var(--text-strong)}
+.final .estrellas{font-size:1.6rem;letter-spacing:2px;margin:6px 0 14px;word-break:break-all}
+.final .btn{margin-top:8px}
+
+/* animaciones: cortas y sin rebote */
+@keyframes sacude{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes salta{from{opacity:0}to{opacity:1}}
+.sacude{animation:sacude .3s ease-out}
+.salta{animation:salta .16s ease-out}
+.confeti{position:fixed;top:-40px;font-size:1.4rem;pointer-events:none;z-index:9;animation:cae 1.6s linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+</style>
+<!-- selva:css modo=moderno · generado por herramientas/sincronizar.py, no editar aquí -->
+<style id="selva">
+/* ==========================================================================
+   TOKENS · DESIGN.md §9 (fuente de verdad: DESIGN.md en la raíz)
+   Neutros casi blancos, un solo acento azul, bordes de 1px y color solo para
+   comunicar estado. Se incrusta primero en cada actividad con
+   python herramientas/sincronizar.py
+   ========================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg-page:#FCFCFC; --bg-wash:#F8F8F8; --bg-elevated:#FFFFFF;
+  --text-primary:#191919; --text-strong:#000;
+  --text-secondary:rgba(25,25,25,.56); --text-tertiary:rgba(25,25,25,.40);
+  --border-primary:rgba(0,0,0,.08); --border-secondary:rgba(0,0,0,.06); --border-hover:rgba(0,0,0,.12);
+  --tint-strong:rgba(0,0,0,.08); --tint-soft:rgba(0,0,0,.06); --tint-faint:rgba(0,0,0,.04);
+  --accent:#317CFF; --accent-tint:rgba(51,125,244,.10); --button-neutral:#363636; --button-neutral-text:#FFF;
+  --green:#00A558; --green-tint:rgba(62,237,155,.20);
+  --red:#F53B3A; --red-tint:rgba(245,59,58,.12);
+  --orange:#F58E3A; --orange-tint:rgba(245,142,58,.12);
+  --purple:#956CDE; --purple-tint:rgba(149,108,222,.12);
+  --font-ui:Inter, -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono:'Geist Mono','IBM Plex Mono',ui-monospace,monospace;
+  --r-xs:6px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-pill:999px;
+  --shadow-L1:0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-L2:0 1px 3px 0 rgba(0,0,0,.06),0 1px 2px 0 rgba(0,0,0,.06);
+  --shadow-ring:0 0 3px 0 rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.08);
+  --shadow-L3:0 10px 15px -3px rgba(0,0,0,.06);
+  --shadow-L4:0 25px 50px -12px rgba(0,0,0,.25);
+  --t-rapida:140ms ease-out;
+
+  /* Adaptación a 1° básico (INSTRUCCIONES-PROYECTO.md): la app se usa con el dedo
+     y por una niña que aún no lee fluido. Se mantiene el lenguaje visual de
+     DESIGN.md pero el texto nunca baja de 15 px y los toques miden ≥ 48 px. */
+  --fs-meta:15px; --fs-body:17px; --fs-label:17px; --fs-title:clamp(1.25rem,4.6vw,1.6rem);
+  --fs-display:clamp(2rem,8vw,3rem);
+  --toque:48px; --toque-respuesta:56px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg-page:#141414; --bg-wash:#191919; --bg-elevated:#1F1F1F;
+    --text-primary:rgba(255,255,255,.90); --text-strong:#FFF;
+    --text-secondary:rgba(255,255,255,.52); --text-tertiary:rgba(255,255,255,.40);
+    --border-primary:rgba(255,255,255,.08); --border-secondary:rgba(255,255,255,.04); --border-hover:rgba(255,255,255,.16);
+    --tint-strong:rgba(255,255,255,.08); --tint-soft:rgba(255,255,255,.05); --tint-faint:rgba(255,255,255,.03);
+    --accent:#49B0FF; --button-neutral:#F9F9F9; --button-neutral-text:#000;
+    --green:#00EC7E; --green-tint:rgba(0,236,126,.08); --orange-tint:rgba(245,142,58,.08);
+    --shadow-L1:0 1px 2px 0 rgba(0,0,0,.20);
+    --shadow-L3:0 10px 15px -3px rgba(0,0,0,.64);
+    --shadow-L4:0 25px 50px -12px rgba(0,0,0,.50);
+  }
+}
+:root[data-theme="dark"]{
+  --bg-page:#141414; --bg-wash:#191919; --bg-elevated:#1F1F1F;
+  --text-primary:rgba(255,255,255,.90); --text-strong:#FFF;
+  --text-secondary:rgba(255,255,255,.52); --text-tertiary:rgba(255,255,255,.40);
+  --border-primary:rgba(255,255,255,.08); --border-secondary:rgba(255,255,255,.04); --border-hover:rgba(255,255,255,.16);
+  --tint-strong:rgba(255,255,255,.08); --tint-soft:rgba(255,255,255,.05); --tint-faint:rgba(255,255,255,.03);
+  --accent:#49B0FF; --button-neutral:#F9F9F9; --button-neutral-text:#000;
+  --green:#00EC7E; --green-tint:rgba(0,236,126,.08); --orange-tint:rgba(245,142,58,.08);
+  --shadow-L1:0 1px 2px 0 rgba(0,0,0,.20);
+  --shadow-L3:0 10px 15px -3px rgba(0,0,0,.64);
+  --shadow-L4:0 25px 50px -12px rgba(0,0,0,.50);
+}
+/* ==========================================================================
+   BASE común (tipografía, superficie, accesibilidad) · ver DESIGN.md
+   Fuente de verdad: diseno/. No edites el bloque dentro de cada actividad:
+   edita aquí y corre  python herramientas/sincronizar.py
+   ========================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* iPad: se mira a más distancia, todo crece un 12 % */
+@media (min-width:700px) and (min-height:600px){ html{font-size:112.5%} }
+*{-webkit-tap-highlight-color:transparent}
+body{
+  background:var(--bg-page);color:var(--text-primary);
+  font:400 var(--fs-body)/1.45 var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--font-ui);font-weight:500;letter-spacing:-.01em}
+b,strong{font-weight:600}
+button,a{touch-action:manipulation}
+button{font-family:var(--font-ui)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .confeti{display:none !important}
+}
+
+/* diálogo "¿Quieres salir?" (lo crea selva.js) · modal: bg-elevated + sombra L4 */
+.selva-dialogo{
+  border:1px solid var(--border-primary);border-radius:var(--r-lg);padding:20px 20px 16px;
+  width:min(360px, calc(100vw - 32px));
+  background:var(--bg-elevated);color:var(--text-primary);text-align:center;box-shadow:var(--shadow-L4);
+  font-family:var(--font-ui);
+}
+.selva-dialogo::backdrop{background:rgba(0,0,0,.32)}
+.selva-dialogo-emo{font-size:2.6rem;line-height:1}
+.selva-dialogo h2{font:500 1.25rem/1.3 var(--font-ui);margin:10px 0 4px;color:var(--text-strong)}
+.selva-dialogo p{font-size:var(--fs-body);line-height:1.4;margin:0 0 16px;color:var(--text-secondary)}
+.selva-dialogo button{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--toque);
+  border:1px solid transparent;border-radius:var(--r-xs);cursor:pointer;
+  font:500 var(--fs-label)/1 var(--font-ui);transition:background var(--t-rapida);
+}
+.selva-seguir{background:var(--button-neutral);color:var(--button-neutral-text);margin-bottom:8px}
+.selva-salir{background:transparent;color:var(--red)}
+.selva-salir:hover{background:var(--red-tint)}
+</style>
+<!-- /selva:css -->
+</head>
+<body>
+<div class="marco" id="marco">
+  <nav class="barra" aria-label="Controles">
+    <a class="chip" href="../../../index.html">🏠 Inicio</a>
+    <span class="esp"></span>
+    <span class="chip contador" id="cuenta" aria-live="polite">⭐ 0</span>
+    <button class="chip" id="sonido" aria-pressed="true" aria-label="Silenciar voz y sonidos">🔊</button>
+  </nav>
+
+  <!-- PORTADA -->
+  <section id="pInicio" class="portada">
+    <h1>La cuncuna Filomena</h1>
+    <p class="sub">Preparo mi prueba de lectura. Cada misión le agrega un anillo a la cuncuna.</p>
+    <div class="leer">
+      <button class="btn" id="btnLibro">📖 Leer el libro</button>
+      <button class="btn agua" id="btnInstr">🔊 ¿Qué hago?</button>
+      <button class="btn agua" id="btnResumen">🎧 La historia</button>
+    </div>
+    <div class="trofeo" id="trofeo" hidden>
+      <div class="emo" aria-hidden="true">🦋</div>
+      <h2>¡La cuncuna se convirtió en mariposa!</h2>
+      <p>Terminaste todas las misiones. Estás lista para la prueba de «La cuncuna Filomena».</p>
+    </div>
+    <div class="cuncuna" id="cuncuna" role="img"></div>
+    <div class="misiones" id="misiones"></div>
+    <p class="pie">Libro de Gisela Hertling, con ilustraciones de Isabel Hojas.<br>
+      <button class="linkbtn" id="borrar">Empezar todo de nuevo</button></p>
+  </section>
+
+  <!-- EL LIBRO -->
+  <section id="pLibro" hidden>
+    <div class="cabeza">
+      <button class="chip" id="libroVolver">◀️ Volver</button>
+      <p class="pagina" id="libroPag" aria-live="polite">📖 El libro</p>
+    </div>
+    <div class="tarjeta vacio" id="libroVacio">
+      <p><b>Para adultos:</b> el libro tiene derechos de autor, así que sus páginas no se publican en internet junto a esta actividad.
+        Vienen en un archivo aparte que se elige <b>una sola vez</b> y queda guardado <b>solo en este dispositivo</b>.</p>
+      <ol>
+        <li>Copia <b>la-cuncuna-filomena-libro.zip</b> (está en la carpeta <i>privado/libros</i> del computador) a iCloud Drive.</li>
+        <li>Toca el botón de abajo y elígelo.</li>
+      </ol>
+      <button class="btn ancho" id="libroElegir">📂 Elegir el archivo del libro</button>
+      <p class="nota" id="libroMsg" role="status"></p>
+      <p class="nota">Mientras tanto, la niña puede escuchar la historia contada con otras palabras.</p>
+      <button class="btn agua ancho" id="libroAlResumen">🎧 Escuchar la historia</button>
+    </div>
+    <div id="libroVisor" hidden>
+      <div class="capitulos" id="libroCaps" role="group" aria-label="Partes del libro"></div>
+      <div class="lector">
+        <div class="hojaLibro" id="libroHoja" role="button" tabindex="0" aria-label="Página del libro. Toca a la derecha para avanzar y a la izquierda para volver.">
+          <img id="libroImg" alt="">
+          <span class="lado izq" aria-hidden="true">◀︎</span><span class="lado der" aria-hidden="true">▶︎</span>
+          <span class="cargando" id="libroCargando">Abriendo el libro…</span>
+        </div>
+        <div class="texto-libro" id="libroTexto" aria-live="off"></div>
+        <div>
+          <div class="controles">
+            <button class="btn agua chico" id="libroAnt" aria-label="Página anterior">◀️</button>
+            <button class="btn hoja" id="libroOir">🔊 Leer otra vez</button>
+            <button class="btn agua chico" id="libroSig" aria-label="Página siguiente">▶️</button>
+          </div>
+          <div class="ajustes" style="margin-top:8px">
+            <button class="chip modo" id="libroAuto" aria-pressed="true">▶️ Pasa sola</button>
+            <button class="chip modo" id="libroLento" aria-pressed="false">🐢 Más lento</button>
+          </div>
+          <button class="btn ancho" id="libroMisiones" hidden style="margin-top:10px">🐛 ¡Terminé! Ir a las misiones</button>
+        </div>
+      </div>
+      <details class="adultos" id="libroAdultos">
+        <summary>👩 Para adultos</summary>
+        <p class="nota" id="libroEstado"></p>
+        <button class="btn agua ancho" id="libroCambiar">📂 Elegir otro archivo del libro</button>
+        <button class="linkbtn" id="libroQuitar">Quitar el libro de este dispositivo</button>
+      </details>
+    </div>
+    <input type="file" id="libroArchivo" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="pJuego" hidden>
+    <div class="cabeza"><h2 id="titMision"></h2></div>
+    <div class="puntos" id="puntos" aria-hidden="true"></div>
+    <div id="zona"></div>
+  </section>
+
+  <!-- FINAL DE MISIÓN -->
+  <section id="pFinal" class="final" hidden>
+    <div class="lamina salta" id="lamina" aria-hidden="true"></div>
+    <h2 id="finTit"></h2>
+    <p id="finTxt" style="font-size:1.15rem;margin:0 0 4px"></p>
+    <div class="estrellas" id="finEst" aria-hidden="true"></div>
+    <button class="btn ancho" id="btnVolver">🐛 Volver a la cuncuna</button>
+    <button class="btn agua ancho" id="btnRepetir">🔁 Jugar esta otra vez</button>
+  </section>
+</div>
+
+<!-- Todo lo que se dice en voz alta en las misiones vive aquí: herramientas/generar-audios.py lee
+     este bloque y graba cada frase con una voz natural (carpeta "audio"). Si cambias un texto,
+     vuelve a correr ese script; mientras no exista el audio se usa la voz del dispositivo.
+     El texto del libro NO está aquí: viene en el archivo del libro (ver «EL LIBRO INTERACTIVO»). -->
+<script type="application/json" id="datos">
+{
+"audio": "audio/la-cuncuna-filomena/",
+"libro": {"id": "la-cuncuna-filomena", "archivo": "la-cuncuna-filomena-libro.zip"},
+"partes": [
+  {"id":"amigos","e":"🐛","titulo":"Filomena y sus amigos","desde":4,"hasta":5,"ee":"🐛🍅👒",
+   "t":"Filomena era una cuncuna que vivía en una plantación de tomates. Casi no tenía amigos. Solo hablaba con su hermano Rigoberto, que siempre la retaba, y con Augusta, una cuncuna que usaba sombreros con muchos adornos, juntaba zapatos aunque no tenía pies, y cantaba todo el día su canción favorita: La cuncuna."},
+  {"id":"sol","e":"☀️","titulo":"El Sol está solo","desde":6,"hasta":12,"ee":"☀️🐛🌙",
+   "t":"Filomena casi no comía. Subía a lo más alto de las plantas a mirar el cielo, preocupada por el Sol: pensaba que estaba muy solo, porque solo podía conversar con la Tierra y, a veces, con la Luna. La Luna, en cambio, tenía a las estrellas para acompañarla. Rigoberto la retaba: le decía que comiera, porque estaba flaquísima."},
+  {"id":"mosca","e":"🪰","titulo":"¿Quién habla con el Sol?","desde":13,"hasta":22,"ee":"📢🪰😢",
+   "t":"Augusta le aconsejó que le preguntara al Sol si se sentía solo. Filomena ya le había gritado desde la planta más alta, pero el Sol no la escuchó. Como los pájaros se la podían comer, le pidió ayuda a una mosca. Pero la mosca no quiso volar hasta el Sol, porque allá no hay comida. Fue un día muy triste para Filomena."},
+  {"id":"sueno","e":"😴","titulo":"Un sueño muy largo","desde":23,"hasta":27,"ee":"🥶😴🎵",
+   "t":"Una mañana, Filomena y Rigoberto tenían mucho frío y mucho sueño, y casi nadie comía. Pensaron que estaban enfermos. Se pusieron sus pijamas de invierno y se durmieron profundamente. Filomena durmió muchísimo tiempo, y mientras dormía, soñaba con la canción de Augusta."},
+  {"id":"mariposa","e":"🦋","titulo":"¡Somos mariposas!","desde":28,"hasta":34,"ee":"🦋🦵✨",
+   "t":"Al despertar se sintió rara. Una mariposa la miraba, ¡y tenía la voz de Rigoberto! Su hermano era una mariposa, y ella también: tenía piernas largas, como zancos, y alas. Rigoberto le tuvo paciencia hasta que aprendió a volar. Entonces Filomena le contó su sueño: volar hasta el Sol."},
+  {"id":"practica","e":"👒","titulo":"A practicar con Augusta","desde":35,"hasta":39,"ee":"👒👞💥",
+   "t":"Augusta también quería ir. Pero llegó volando con un sombrero y seis zapatos, y se cayó con un gran paf. Desde ese día, los tres practicaron el vuelo. Primero volaban sobre las plantas de tomates, y después se atrevieron a ir hasta el bosque."},
+  {"id":"viaje","e":"🌲","titulo":"El viaje al Sol","desde":40,"hasta":47,"ee":"🌲🎒☀️",
+   "t":"En el bosque se hicieron amigos de un alerce muy viejo, que le repetía a Filomena: si al Sol quieres llegar, debes trabajar y trabajar. Para volar más liviana, Augusta dejó su sombrero y sus zapatos en el alerce. Rigoberto y Augusta llevaron a Filomena en la espalda hasta que se cansaron, y ella siguió sola hasta el Sol."},
+  {"id":"estrellas","e":"⭐","titulo":"El Sol no está solo","desde":48,"hasta":57,"ee":"⭐🌑🦋",
+   "t":"Filomena volvió triste: el Sol le dijo que tenía muchas estrellas, pero ella no le creyó, porque de día no se ven. Entonces el alerce les contó que en un eclipse solar el día se pone oscuro y se ven las estrellas. ¡El Sol decía la verdad! Desde ese día, Filomena dejó de preocuparse y se dedicó a hacer amigos entre las mariposas. Fin."}
+],
+"misiones": [
+{"id":"historia","e":"🎧","nombre":"La historia en 8 partes","tipo":"cuento","largo":true,
+ "intro":"Escucha la historia de Filomena, contada en ocho partes. Sigue con los ojos las palabras que se van marcando."},
+{"id":"libro","e":"📖","nombre":"Conozco el libro","tipo":"elige",
+ "intro":"Misión uno. Vamos a recordar el nombre del libro, quién lo escribió y quiénes son los personajes.",
+ "items":[
+  {"e":"📖","q":"¿Cómo se llama el libro que leíste?","ops":[["🐛","La cuncuna Filomena"],["🐸","Sapo y Sepo son amigos"],["🛏️","La cama de mamá"]],
+   "dato":"El libro se llama «La cuncuna Filomena».","pista":"Tiene el nombre de la protagonista, que es una cuncuna."},
+  {"e":"✍️","q":"¿Quién escribió el libro? La persona que escribe se llama autora.","ops":[[null,"Gisela Hertling"],[null,"Isabel Hojas"],[null,"Arnold Lobel"]],
+   "dato":"La autora es Gisela Hertling. Ella escribió la historia.","pista":"Isabel Hojas hizo los dibujos. La autora tiene un nombre que empieza con ge."},
+  {"e":"🎨","q":"¿Quién hizo los dibujos del libro? La persona que dibuja se llama ilustradora.","ops":[[null,"Isabel Hojas"],[null,"Gisela Hertling"],[null,"Augusta"]],
+   "dato":"Los dibujos son de Isabel Hojas. Ella es la ilustradora.","pista":"Gisela Hertling escribió el libro. La ilustradora tiene un apellido que suena como las hojas de los árboles."},
+  {"e":"🐛","q":"¿Qué es una cuncuna?","ops":[["🐛","Una oruga, como un gusanito peludo"],["🐌","Un caracol"],["🐞","Una chinita"]],
+   "dato":"En Chile le decimos cuncuna a la oruga. Cuando crece, se convierte en mariposa.","pista":"Es lo que era Filomena antes de tener alas."},
+  {"e":"⭐","q":"¿Quién es la protagonista, el personaje más importante de la historia?","ops":[["🐛","Filomena"],["👒","Augusta"],["🌲","El alerce"]],
+   "dato":"La protagonista es Filomena. La historia cuenta lo que le pasa a ella.","pista":"Su nombre está en el título del libro."},
+  {"e":"🍅","q":"¿Dónde vivía Filomena?","ops":[["🍅","En una plantación de tomates"],["🌊","En el mar"],["🏙️","En una ciudad"]],
+   "dato":"Filomena vivía en una plantación de tomates, con muchas otras cuncunas.","pista":"Es un lugar con muchas plantas que dan frutos rojos."},
+  {"e":"👦","q":"¿Quién es Rigoberto?","ops":[["👦","El hermano de Filomena"],["🌲","Un árbol del bosque"],["🪰","Una mosca"]],
+   "dato":"Rigoberto es el hermano de Filomena. Al principio siempre la retaba.","pista":"Vive con Filomena en la misma casa."},
+  {"e":"👒","q":"¿Quién es Augusta?","ops":[["👒","La amiga de Filomena"],["👩","La mamá de Filomena"],["☀️","El Sol"]],
+   "dato":"Augusta es la amiga de Filomena. Le encantan los sombreros, los zapatos y cantar.","pista":"Es la cuncuna de los sombreros."},
+  {"e":"💛","q":"¿De qué se trata el libro?","ops":[["☀️","De una cuncuna que quiere saber si el Sol está solo"],["⚽","De un partido de fútbol"],["🎂","De una fiesta de cumpleaños"]],
+   "dato":"Se trata de Filomena, una cuncuna que quería saber si el Sol estaba solo, y que con ayuda de sus amigos lo descubrió.","pista":"Filomena miraba mucho hacia el cielo…"}
+ ]},
+{"id":"quien","e":"👥","nombre":"¿Quién es quién?","tipo":"elige",
+ "intro":"Misión dos. Escucha lo que hizo cada personaje y elige quién fue.",
+ "items":[
+  {"e":"🎩","q":"¿Quién usaba sombreros de colores con muchos adornos?","ops":[["👒","Augusta"],["🐛","Filomena"],["👦","Rigoberto"]],
+   "dato":"Augusta usaba sombreros de colores fuertes, con muchos adornos.","pista":"Mira el dibujo de las opciones: ¿quién tiene sombrero?"},
+  {"e":"😠","q":"¿Quién retaba a Filomena porque no comía?","ops":[["👦","Rigoberto"],["👒","Augusta"],["🪰","La mosca"]],
+   "dato":"Rigoberto, su hermano, la retaba porque no comía y estaba flaquísima.","pista":"Es alguien de su familia."},
+  {"e":"☀️","q":"¿Quién se preocupaba porque el Sol estaba solo?","ops":[["🐛","Filomena"],["👒","Augusta"],["🌲","El alerce"]],
+   "dato":"Filomena se preocupaba por el Sol. Pensaba que no tenía amigos.","pista":"Es la que miraba el cielo todo el día."},
+  {"e":"👞","q":"¿Quién tenía una colección de zapatos, aunque no tenía pies?","ops":[["👒","Augusta"],["👦","Rigoberto"],["🐛","Filomena"]],
+   "dato":"Augusta tenía una inmensa colección de zapatos. ¡Después, ya mariposa, sí pudo usarlos!","pista":"Es la misma de los sombreros."},
+  {"e":"🍽️","q":"¿Quién no quiso volar hasta el Sol, porque allá no había comida?","ops":[["🪰","La mosca"],["🌲","El alerce"],["👦","Rigoberto"]],
+   "dato":"La mosca no quiso. Le preguntó a Filomena si acaso había comida en el Sol.","pista":"Es un bichito que vuela y que solo piensa en comer."},
+  {"e":"🎵","q":"¿Quién cantaba todo el día la canción La cuncuna?","ops":[["👒","Augusta"],["🪰","La mosca"],["☀️","El Sol"]],
+   "dato":"Augusta cantaba todo el día su canción preferida: La cuncuna.","pista":"A esta amiga le fascinaba cantar."},
+  {"e":"🌲","q":"¿Quién era el amigo más viejo del bosque?","ops":[["🌲","El alerce"],["☀️","El Sol"],["👦","Rigoberto"]],
+   "dato":"El alerce era el árbol más viejo del bosque. Desde sus ramas partió el viaje al Sol.","pista":"Es un árbol."},
+  {"e":"🚀","q":"¿Quién llegó volando hasta el Sol?","ops":[["🐛","Filomena"],["👒","Augusta"],["🪰","La mosca"]],
+   "dato":"Filomena llegó hasta el Sol. Sus amigos la ayudaron, pero el último tramo lo hizo sola.","pista":"Era su gran sueño."},
+  {"e":"🌑","q":"¿Quién les explicó qué es un eclipse solar?","ops":[["🌲","El alerce"],["🪰","La mosca"],["👒","Augusta"]],
+   "dato":"El alerce lo explicó: había visto muchas veces cómo se hacía de noche en mitad del día.","pista":"Es el que vivió muchísimos años y ha visto muchas cosas."}
+ ]},
+{"id":"principio","e":"🍅","nombre":"Al principio","tipo":"elige",
+ "intro":"Misión tres. Vamos a recordar lo que pasó al principio del libro, cuando Filomena todavía era cuncuna.",
+ "items":[
+  {"e":"🤔","q":"¿Qué le preocupaba a Filomena?","ops":[["☀️","Que el Sol estaba solo"],["🌙","Que la Luna estaba sola"],["🍅","Que no había tomates"]],
+   "dato":"Filomena pensaba que el Sol estaba solo, porque solo podía conversar con la Tierra y, a veces, con la Luna.","pista":"Es lo que miraba todo el día desde lo alto de la planta."},
+  {"e":"🐛","q":"¿Por qué Filomena pensaba que no tenía amigos?","ops":[["🐛","Porque era distinta a las otras cuncunas"],["😠","Porque era peleadora"],["🏠","Porque vivía muy lejos"]],
+   "dato":"Pensaba que era distinta: las otras cuncunas comían todo el día, y ella se quedaba mirando el cielo.","pista":"Ella hacía algo diferente a las demás."},
+  {"e":"😠","q":"¿Por qué la retaba Rigoberto?","ops":[["🍽️","Porque no comía y estaba flaquísima"],["😴","Porque dormía mucho"],["👒","Porque usaba sombreros"]],
+   "dato":"Rigoberto la retaba porque no comía. Le decía: come y deja de mirar para arriba.","pista":"Tiene que ver con la comida."},
+  {"e":"🌙","q":"¿Por qué Filomena decía que la Luna sí tiene suerte?","ops":[["⭐","Porque las estrellas la acompañan"],["☁️","Porque tiene nubes"],["🍅","Porque come tomates"]],
+   "dato":"Decía que la Luna tenía suerte porque todas las estrellas la acompañan.","pista":"De noche, alrededor de la Luna hay…"},
+  {"e":"👒","q":"¿Qué le aconsejó Augusta?","ops":[["☀️","Preguntarle al Sol si se siente solo"],["🍽️","Comer más hojas"],["😴","Irse a dormir"]],
+   "dato":"Augusta le dijo que dejara de pensar y le preguntara al Sol si se sentía solo.","pista":"Le dijo: deja de pensar y pregúntale…"},
+  {"e":"📢","q":"¿Qué pasó cuando Filomena le gritó al Sol desde la planta más alta?","ops":[["🙉","El Sol no la escuchó"],["🗣️","El Sol le contestó"],["🌧️","Empezó a llover"]],
+   "dato":"El Sol no la escuchó: ¡está demasiado lejos!","pista":"El Sol está muy, muy lejos de la Tierra."},
+  {"e":"🐦","q":"¿Por qué no le pidió ayuda a un pájaro carpintero?","ops":[["🐦","Porque el pájaro se la podía comer"],["💤","Porque el pájaro estaba dormido"],["🔇","Porque el pájaro no sabía hablar"]],
+   "dato":"Los pájaros vuelan alto, pero comen cuncunas. Por eso le dio miedo llamarlos.","pista":"Los pájaros comen bichitos como las cuncunas."},
+  {"e":"🪰","q":"¿A quién le pidió que volara hasta el Sol?","ops":[["🪰","A una mosca"],["🐦","A un chercán"],["👒","A Augusta"]],
+   "dato":"Le pidió ayuda a una mosca, porque las moscas vuelan más alto que las plantas.","pista":"Es un bichito que vuela y no se come a las cuncunas."},
+  {"e":"🍽️","q":"¿Qué le contestó la mosca?","ops":[["🍽️","Que no iría, porque en el Sol no hay comida"],["✅","Que sí iría al Sol"],["😴","Que el Sol estaba dormido"]],
+   "dato":"La mosca no quiso ir: le preguntó si acaso había comida en el Sol, y se fue volando.","pista":"A la mosca solo le interesaba la comida."}
+ ]},
+{"id":"cambio","e":"🌙","nombre":"El gran cambio","tipo":"elige",
+ "intro":"Misión cuatro. Ahora vamos a recordar cómo Filomena se convirtió en mariposa.",
+ "items":[
+  {"e":"🥶","q":"Un día, Filomena y Rigoberto se sentían raros. ¿Por qué?","ops":[["😴","Tenían mucho frío y solo querían dormir"],["🤕","Se habían caído de la planta"],["😋","Tenían mucha hambre"]],
+   "dato":"Tenían frío y mucho sueño, y casi nadie comía. ¡Se estaban preparando para cambiar!","pista":"Rigoberto no se quería levantar de la cama."},
+  {"e":"🤒","q":"¿Qué creyó Filomena que les pasaba?","ops":[["🤒","Que estaban enfermos"],["🎂","Que era su cumpleaños"],["🌧️","Que iba a llover"]],
+   "dato":"Filomena preguntó si estarían enfermos, y Rigoberto dijo que parecía una epidemia.","pista":"Cuando nos sentimos raros, a veces pensamos que estamos…"},
+  {"e":"🛌","q":"¿Qué se pusieron para dormir?","ops":[["🧣","Sus pijamas de invierno"],["👒","Unos sombreros"],["👞","Unos zapatos"]],
+   "dato":"Se pusieron sus pijamas de invierno y se durmieron profundamente.","pista":"Es ropa abrigada para dormir."},
+  {"e":"💭","q":"¿Con qué soñó Filomena mientras dormía?","ops":[["🎵","Con la canción de Augusta"],["☀️","Con el Sol"],["🍅","Con tomates"]],
+   "dato":"Soñó y soñó con la canción de Augusta: La cuncuna.","pista":"Es algo que Augusta cantaba todo el día."},
+  {"e":"🎵","q":"¿De qué se trata la canción que cantaba Augusta?","ops":[["🦋","De una cuncuna que se convierte en mariposa"],["👞","De una mariposa que usaba zapatos"],["😢","De una cuncuna que no tiene amigos"]],
+   "dato":"La canción cuenta cómo una cuncuna duerme todo el invierno y despierta con alas. ¡Lo mismo que le pasó a Filomena!","pista":"La canción termina diciendo: mariposa yo soy."},
+  {"e":"👀","q":"¿Qué vio Filomena al despertar?","ops":[["🦋","Una mariposa que la miraba"],["🪰","Una mosca"],["🐦","Un pájaro"]],
+   "dato":"Vio una hermosa mariposa que la estaba mirando.","pista":"Tenía alas de colores."},
+  {"e":"🦋","q":"¿Quién era esa mariposa?","ops":[["👦","Su hermano Rigoberto"],["👒","Augusta"],["🌲","El alerce"]],
+   "dato":"¡Era Rigoberto! Su hermano también se había convertido en mariposa.","pista":"Tenía la voz de alguien de su familia."},
+  {"e":"🦵","q":"¿Cómo sintió Filomena sus piernas nuevas?","ops":[["🦵","Como zancos pegados al cuerpo"],["🧊","Muy frías"],["🪶","Como plumas"]],
+   "dato":"Sintió que era como tener zancos pegados al cuerpo. ¡Qué sensación tan extraña!","pista":"Eran largas, largas, como palos para caminar más alto."},
+  {"e":"💛","q":"¿Por qué Rigoberto la retaba antes?","ops":[["🍽️","Porque no se alimentaba"],["💔","Porque no la quería"],["🎵","Porque cantaba mal"]],
+   "dato":"Rigoberto le explicó que solo se enojaba porque ella no comía. ¡Él la quería mucho!","pista":"Tiene que ver con la comida."},
+  {"e":"☀️","q":"¿Cuál era el sueño de Filomena?","ops":[["☀️","Volar hasta el Sol"],["🌊","Conocer el mar"],["🍅","Comer muchos tomates"]],
+   "dato":"Su sueño era volar hasta el Sol. Rigoberto le dijo: yo te acompaño.","pista":"Ahora que tenía alas, quería ir muy alto…"}
+ ]},
+{"id":"viaje","e":"☀️","nombre":"El viaje al Sol","tipo":"elige",
+ "intro":"Misión cinco. Vamos a recordar el viaje al Sol y cómo termina la historia.",
+ "items":[
+  {"e":"💥","q":"¿Por qué se cayó Augusta con un gran paf?","ops":[["👞","Llevaba sombrero y seis zapatos pesados"],["🌬️","Por un viento muy fuerte"],["😴","Porque se quedó dormida"]],
+   "dato":"Augusta llevaba un sombrero y seis zapatos, uno para cada pie. ¡Pesaban mucho!","pista":"Por fin pudo usar algo que guardaba como un tesoro…"},
+  {"e":"🌲","q":"¿De quién se hicieron amigos en el bosque?","ops":[["🌲","De un alerce muy viejo"],["🐦","De un pájaro carpintero"],["🐻","De un oso"]],
+   "dato":"Se hicieron amigos del alerce más viejo del bosque.","pista":"Es un árbol."},
+  {"e":"💪","q":"¿Qué le repetía el alerce a Filomena?","ops":[["💪","Si al Sol quieres llegar, debes trabajar y trabajar"],["😴","Duerme mucho"],["🍽️","Come mucho"]],
+   "dato":"El alerce le repetía: si al Sol quieres llegar, debes trabajar y trabajar.","pista":"Para lograr algo difícil hay que esforzarse."},
+  {"e":"👒","q":"¿Qué le pidió el alerce a Augusta antes del viaje?","ops":[["👒","Que dejara su sombrero y sus zapatos"],["🎵","Que cantara una canción"],["🍃","Que le trajera hojas"]],
+   "dato":"Le pidió que dejara su sombrero y sus zapatos, para volar más liviana. Augusta los dejó, aunque le dio pena.","pista":"Era lo que la hacía volar tan pesada."},
+  {"e":"🎒","q":"¿Cómo ayudaron Rigoberto y Augusta a Filomena?","ops":[["🎒","La llevaron sobre sus espaldas"],["🍽️","Le dieron comida"],["🗺️","Le hicieron un mapa"]],
+   "dato":"Se turnaban para llevarla sobre sus espaldas, para que Filomena descansara.","pista":"La cargaron, como cuando a ti te llevan a caballito."},
+  {"e":"🚀","q":"¿Quién llegó hasta el Sol?","ops":[["🐛","Filomena, sola"],["👒","Augusta"],["👦","Rigoberto"]],
+   "dato":"Rigoberto y Augusta se cansaron y volvieron al alerce. Filomena siguió sola y llegó hasta el Sol.","pista":"Sus amigos le dijeron: ¡ánimo, no te des por vencida!"},
+  {"e":"☀️","q":"¿Qué le dijo el Sol a Filomena?","ops":[["⭐","Que no estaba solo: tenía muchas estrellas"],["😢","Que estaba muy solo"],["🙉","Nada, no quiso hablar"]],
+   "dato":"El Sol le dijo que no estaba solo: igual que la Luna, lo acompañan muchas estrellas.","pista":"Es lo mismo que acompaña a la Luna en la noche."},
+  {"e":"🔆","q":"¿Por qué no vemos las estrellas de día?","ops":[["☀️","Porque el Sol alumbra tanto que tapa su luz"],["☁️","Porque se esconden en las nubes"],["😴","Porque las estrellas duermen"]],
+   "dato":"De día, el Sol alumbra tanto que su luz tapa la de las estrellas. Pero ahí están.","pista":"El Sol brilla muchísimo…"},
+  {"e":"🌑","q":"¿Qué es un eclipse solar?","ops":[["🌑","Cuando la Luna tapa al Sol y se oscurece de día"],["🌧️","Cuando llueve mucho"],["🌈","Cuando sale el arcoíris"]],
+   "dato":"En un eclipse solar, la Luna se pone entre el Sol y la Tierra. Se oscurece en pleno día, hace frío y se ven las estrellas.","pista":"El alerce dijo que llega la noche en mitad del día."},
+  {"e":"🦋","q":"¿Cómo termina la historia?","ops":[["🦋","Filomena hace amigos entre las mariposas"],["😢","Filomena se queda sola"],["🐛","Filomena vuelve a ser cuncuna"]],
+   "dato":"Filomena dejó de preocuparse por el Sol, hizo amigos entre las mariposas y disfrutó con Augusta y Rigoberto.","pista":"Es un final feliz."}
+ ]},
+{"id":"vocabulario","e":"📚","nombre":"Palabras nuevas","tipo":"elige",
+ "intro":"Misión seis. En el libro hay palabras nuevas. Vamos a ver qué quiere decir cada una.",
+ "items":[
+  {"e":"🌲","q":"¿Qué es un alerce?","ops":[["🌲","Un árbol de Chile que vive muchísimos años"],["🐦","Un pájaro"],["🐟","Un pez"]],
+   "dato":"El alerce es un árbol del sur de Chile. Puede vivir miles de años.","pista":"En el libro, los amigos se suben a sus ramas."},
+  {"e":"🐦","q":"En la canción dice: como ese lindo zorzal. ¿Qué es un zorzal?","ops":[["🐦","Un pájaro"],["🌲","Un árbol"],["🐛","Una cuncuna"]],
+   "dato":"El zorzal es un pájaro que se ve mucho en los jardines de Chile.","pista":"La canción dice que la mariposa vuela como él."},
+  {"e":"🐦","q":"Filomena tenía miedo de los chercanes. ¿Qué es un chercán?","ops":[["🐦","Un pajarito chileno"],["🍅","Una fruta"],["👞","Un zapato"]],
+   "dato":"El chercán es un pajarito chileno, chiquitito y café. Come bichitos como las cuncunas.","pista":"Filomena pensaba que se la podía comer."},
+  {"e":"🦴","q":"Rigoberto le dijo: estás flaquísima. ¿Qué quiere decir?","ops":[["🦴","Muy, muy flaca"],["🎈","Muy gordita"],["😊","Muy contenta"]],
+   "dato":"Flaquísima quiere decir muy, muy flaca. Filomena casi no comía.","pista":"Filomena no comía…"},
+  {"e":"🦵","q":"¿Qué son unos zancos?","ops":[["🦵","Palos largos para caminar más alto"],["👞","Zapatos de fiesta"],["🧦","Calcetines"]],
+   "dato":"Los zancos son palos largos para caminar más alto. Así sentía Filomena sus piernas nuevas.","pista":"Con ellos los payasos del circo caminan altísimo."},
+  {"e":"🤒","q":"Rigoberto dijo: parece que es una epidemia. ¿Qué es una epidemia?","ops":[["🤒","Una enfermedad que les da a muchos al mismo tiempo"],["🎉","Una fiesta muy grande"],["🍽️","Una comida"]],
+   "dato":"Una epidemia es cuando muchos se enferman al mismo tiempo. Rigoberto lo dijo porque casi nadie comía.","pista":"Rigoberto creía que todos estaban enfermos."},
+  {"e":"🐘","q":"Augusta tenía una inmensa colección de zapatos. ¿Qué quiere decir inmensa?","ops":[["🐘","Muy, muy grande"],["🐜","Muy chiquitita"],["🫙","Vacía"]],
+   "dato":"Inmensa quiere decir enorme, muy grande. ¡Augusta tenía muchísimos zapatos!","pista":"Augusta tenía un estante lleno de zapatos."},
+  {"e":"😱","q":"La mosca estaba escandalizada. ¿Cómo se sentía?","ops":[["😱","Muy sorprendida, como si fuera una locura"],["😴","Con mucho sueño"],["😋","Con mucha hambre"]],
+   "dato":"Escandalizada quiere decir muy sorprendida. ¡Ir al Sol le parecía una locura!","pista":"Le dijo a Filomena: ¿estás loca?"},
+  {"e":"😑","q":"Filomena comía las hojas desganada. ¿Cómo comía?","ops":[["😑","Sin ganas"],["😋","Con muchas ganas"],["😡","Enojada"]],
+   "dato":"Desganada quiere decir sin ganas. Filomena estaba pensando en el Sol.","pista":"Des-ganada: le faltaban las ganas."}
+ ]},
+{"id":"vf","e":"✅","nombre":"¿Pasó o no pasó?","tipo":"vf",
+ "intro":"Misión siete. Escucha cada frase y dime si pasó en el libro o no pasó. En la prueba esto se llama verdadero o falso.",
+ "items":[
+  {"e":"👒","f":"Filomena era una cuncuna que usaba sombreros de colores.","v":false,"dato":"Falso. La de los sombreros era Augusta."},
+  {"e":"🍅","f":"Filomena vivía en una plantación de tomates.","v":true,"dato":"Verdadero. Vivía ahí con muchas otras cuncunas."},
+  {"e":"🪰","f":"La mosca voló hasta el Sol para ayudar a Filomena.","v":false,"dato":"Falso. La mosca no quiso: dijo que en el Sol no había comida."},
+  {"e":"🛌","f":"Filomena y Rigoberto se pusieron pijamas de invierno y se durmieron.","v":true,"dato":"Verdadero. Durmieron muchísimo tiempo."},
+  {"e":"🐦","f":"Al despertar, Filomena se había convertido en pájaro.","v":false,"dato":"Falso. Se convirtió en mariposa."},
+  {"e":"💛","f":"Rigoberto le tuvo paciencia mientras aprendía a volar.","v":true,"dato":"Verdadero. Le dijo: no te apures, tenemos tiempo."},
+  {"e":"🤝","f":"Augusta y Rigoberto acompañaron a Filomena en el viaje al Sol.","v":true,"dato":"Verdadero. La llevaron en la espalda hasta que se cansaron."},
+  {"e":"👞","f":"Augusta voló hasta el Sol con todos sus zapatos puestos.","v":false,"dato":"Falso. Dejó su sombrero y sus zapatos en una rama del alerce."},
+  {"e":"⭐","f":"El Sol le dijo a Filomena que lo acompañan muchas estrellas.","v":true,"dato":"Verdadero. Igual que la Luna, el Sol tiene muchas estrellas."},
+  {"e":"😢","f":"Al final, Filomena se quedó triste y sin amigos.","v":false,"dato":"Falso. Hizo amigos entre las mariposas y fue feliz con Augusta y Rigoberto."}
+ ]},
+{"id":"orden","e":"🔢","nombre":"Ordeno la historia","tipo":"orden",
+ "intro":"Misión ocho. Toca las escenas en el orden en que pasaron. Si no te acuerdas, toca la orejita para escuchar.",
+ "preg":["¿Qué pasó primero?","¿Y qué pasó después?"],
+ "items":[
+  {"e":"☀️","t":"Filomena se preocupa porque el Sol está solo."},
+  {"e":"🪰","t":"Le pide a una mosca que vuele hasta el Sol."},
+  {"e":"😴","t":"Se pone su pijama de invierno y duerme mucho."},
+  {"e":"🦋","t":"Despierta convertida en mariposa."},
+  {"e":"🌲","t":"Se hacen amigos del alerce."},
+  {"e":"👒","t":"Augusta deja su sombrero y sus zapatos."},
+  {"e":"🚀","t":"Filomena llega volando hasta el Sol."},
+  {"e":"⭐","t":"Entiende que el Sol no está solo."}
+ ],
+ "dato":"Primero se preocupa por el Sol y le pide ayuda a la mosca. Después duerme y despierta convertida en mariposa. Al final viaja hasta el Sol y entiende que no está solo."},
+{"id":"cancion","e":"🎵","nombre":"La canción y el cambio","tipo":"orden",
+ "intro":"Misión nueve. La canción de Augusta cuenta cómo una cuncuna se convierte en mariposa. Toca los pasos en orden.",
+ "preg":["¿Qué hace primero la cuncuna?","¿Y después?"],
+ "items":[
+  {"e":"🐛","t":"La cuncuna come hojas y mira a los bichitos que vuelan."},
+  {"e":"🎈","t":"Siente su cuerpo inflado y solo quiere dormir."},
+  {"e":"🧵","t":"Se pone camisa de seda y duerme todo el invierno."},
+  {"e":"🦋","t":"Despierta con alas: ¡es una mariposa!"},
+  {"e":"🐦","t":"Vuela, como un lindo zorzal."}
+ ],
+ "dato":"La cuncuna come, se pone su camisa de seda, duerme todo el invierno y despierta convertida en mariposa. ¡Lo mismo le pasó a Filomena!"},
+{"id":"palabras","e":"✏️","nombre":"Palabras del libro","tipo":"silabas",
+ "intro":"Misión diez. Vamos a armar palabras del libro. Escucha la palabra y toca las sílabas en orden.",
+ "items":[
+  {"e":"🐛","p":"cuncuna","s":["cun","cu","na"],"d":["gun","ña"],"dato":"Cuncuna tiene tres sílabas: cun, cu, na."},
+  {"e":"🌙","p":"luna","s":["lu","na"],"d":["nu","la"],"dato":"Luna empieza con ele: lu, na."},
+  {"e":"😴","p":"dormir","s":["dor","mir"],"d":["bor","nir"],"dato":"Dormir empieza con de, de dedo: dor, mir."},
+  {"e":"🦋","p":"mariposa","s":["ma","ri","po","sa"],"d":["bo","la"],"dato":"Mariposa tiene cuatro sílabas: ma, ri, po, sa."},
+  {"e":"🕊️","p":"volar","s":["vo","lar"],"d":["bo","dar"],"dato":"Volar se escribe con ve: vo, lar."},
+  {"e":"👒","p":"sombrero","s":["som","bre","ro"],"d":["dre","lo"],"dato":"Sombrero tiene tres sílabas, y la del medio es bre, con be."},
+  {"e":"🍅","p":"tomate","s":["to","ma","te"],"d":["do","de"],"dato":"Tomate tiene tres sílabas: to, ma, te. Todas con te."},
+  {"e":"🌲","p":"alerce","s":["a","ler","ce"],"d":["der","se"],"dato":"Alerce tiene tres sílabas: a, ler, ce."}
+ ]},
+{"id":"ensayo","e":"🎤","nombre":"Practico mis respuestas","tipo":"ensayo","largo":true,
+ "intro":"Misión once. Estas preguntas no tienen una sola respuesta. Contesta en voz alta, con tus palabras. Si necesitas ayuda, toca una idea.",
+ "items":[
+  {"e":"☀️","q":"¿Por qué estaba preocupada Filomena al principio?","idea":"Porque pensaba que el Sol estaba solo y no tenía con quién conversar."},
+  {"e":"👒","q":"¿Cómo es Augusta? Di dos cosas de ella.","idea":"Augusta es alegre y buena amiga. Le encantan los sombreros, los zapatos y cantar."},
+  {"e":"🤝","q":"¿Cómo ayudaron Augusta y Rigoberto a Filomena?","idea":"Practicaron con ella, la llevaron en la espalda y Augusta hasta dejó sus zapatos para volar más liviana."},
+  {"e":"🦋","q":"¿En qué se convirtió Filomena? ¿Cómo pasó?","idea":"Se convirtió en mariposa. Durmió todo el invierno con su pijama y despertó con alas."},
+  {"e":"⭐","q":"¿Qué descubrió Filomena sobre el Sol?","idea":"Que el Sol no está solo: lo acompañan muchas estrellas, aunque de día no las vemos."},
+  {"e":"💛","q":"¿Qué nos enseña este libro?","idea":"Que los amigos nos ayudan a cumplir nuestros sueños, y que si nos esforzamos y no nos rendimos, lo podemos lograr."},
+  {"e":"🖍️","q":"Si en la prueba te piden dibujar tu parte favorita, ¿qué dibujarías?","idea":"Dibujaría a Filomena volando hacia el Sol, con Augusta y Rigoberto."},
+  {"e":"👍","q":"¿Te gustó el libro? ¿Por qué?","idea":"Sí, me gustó porque Filomena se convierte en mariposa y sus amigos la ayudan a llegar al Sol."}
+ ]}
+],
+"animo": ["¡Muy bien!","¡Excelente!","¡Así se hace!","¡Bacán!","¡Lo lograste!","¡Qué buena memoria!","¡Eres una gran lectora!","¡Perfecto!","¡Súper!","¡Genial!","¡Te acordaste!","¡Bien pensado!","¡Impecable!","¡Vas volando!","¡Qué bien escuchaste!"],
+"casi": ["Casi… observa bien.","Casi… piénsalo otra vez.","Uy, casi. Intenta de nuevo.","Mmm, no es esa. Tú puedes.","Casi, casi… ¡prueba otra!"],
+"ordinales": ["Primero","Segundo","Tercero","Cuarto","Quinto","Sexto","Séptimo","Octavo"],
+"frases": {
+  "instrucciones":"Vamos a preparar la prueba del libro La cuncuna Filomena. Primero, toca Leer el libro y escucha cada página. Después hay doce misiones. Cada misión que terminas le agrega un anillo a la cuncuna. ¡Termínalas todas para que se convierta en mariposa!",
+  "misionCumplida":"¡Misión cumplida!",
+  "anilloNuevo":"La cuncuna creció un anillo más.",
+  "todoListo":"¡Terminaste todas las misiones! La cuncuna se convirtió en mariposa. Estás lista para la prueba.",
+  "volverCuncuna":"Vuelve a la cuncuna para seguir.",
+  "pasoPregunta":"¿Pasó en el libro?",
+  "siPaso":"Esa parte sí está en el libro. Recuerda bien.",
+  "noPaso":"Mmm… eso no pasó en el libro.",
+  "armaPalabra":"Arma la palabra",
+  "escuchaOtraVez":"Escucha otra vez:",
+  "despues":"Eso pasa después. ¿Qué pasó antes?",
+  "yaPaso":"Eso ya pasó.",
+  "podriasDecir":"Podrías decir:",
+  "ahoraDilo":"Ahora dilo tú, con tus palabras.",
+  "ensayoBien":"¡Qué bien lo dijiste! Recuerda siempre explicar por qué.",
+  "ensayoDato":"Responder con tus palabras y explicar por qué te da puntos en la prueba.",
+  "sinLibro":"Para ver el libro, un adulto tiene que elegir el archivo del libro una vez en este dispositivo. Mientras tanto, puedes escuchar la historia.",
+  "finLibro":"¡Terminaste el libro! Ahora puedes ir a las misiones.",
+  "paginaSinTexto":"Mira el dibujo."
+}
+}
+</script>
+
+<script>
+"use strict";
+/* ================== DATOS ================== */
+const DATOS=JSON.parse(document.getElementById("datos").textContent);
+const PARTES=DATOS.partes, MISIONES=DATOS.misiones, ANIMO=DATOS.animo, CASI=DATOS.casi, ORD=DATOS.ordinales, FR=DATOS.frases;
+/* la historia resumida es una misión con una página por cada parte */
+MISIONES.find(m=>m.tipo==="cuento").items=PARTES;
+const iHistoria=MISIONES.findIndex(m=>m.tipo==="cuento");
+
+function sinRepetir(lista,memo){
+  let x; let n=0;
+  do{ x=lista[Math.floor(Math.random()*lista.length)]; n++; }while(memo.includes(x)&&n<20);
+  memo.push(x); if(memo.length>3) memo.shift(); return x;
+}
+const memA=[], memC=[];
+const animo=()=>sinRepetir(ANIMO,memA);
+const casi=()=>sinRepetir(CASI,memC);
+
+/* ================== UTILIDADES ================== */
+const $=s=>document.querySelector(s);
+function el(tag,attrs,...hijos){
+  const n=document.createElement(tag);
+  for(const k in (attrs||{})){
+    if(k==="class") n.className=attrs[k];
+    else if(k.startsWith("on")) n.addEventListener(k.slice(2),attrs[k]);
+    else if(attrs[k]!==null&&attrs[k]!==undefined) n.setAttribute(k,attrs[k]);
+  }
+  for(const h of hijos){ if(h===null||h===undefined) continue; n.append(h.nodeType?h:document.createTextNode(h)); }
+  return n;
+}
+function baraja(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const reducido=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function anima(n,c){ if(!n||reducido()) return; n.classList.remove(c); void n.offsetWidth; n.classList.add(c); }
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================== VOZ ==================
+   Cada frase de las misiones se busca primero como audio grabado con voz natural
+   (audio/la-cuncuna-filomena/<huella>.mp3, lo crea herramientas/generar-audios.py).
+   Si no está —sin internet la primera vez, o un texto nuevo— habla la voz del
+   dispositivo. Las páginas del libro traen su propio audio dentro del archivo del
+   libro (herramientas/narrar-libro.py). decir() devuelve "ok", "silencio" o "reemplazada". */
+const Voz=(()=>{
+  const DIR=DATOS.audio;
+  const el=new Audio(); el.preload="auto";
+  let on=true, lento=false, turno=0, vozES=null, tiempos=null;
+  const clips=new Map();
+
+  /* iPhone: el reproductor queda habilitado con el primer toque */
+  const SILENCIO="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  let listo=false;
+  function desbloquea(){
+    if(listo) return; listo=true;
+    try{ el.src=SILENCIO; const p=el.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+  }
+  addEventListener("pointerdown",desbloquea,{capture:true});
+  addEventListener("keydown",desbloquea,{capture:true});
+
+  function limpia(t){
+    return String(t).normalize("NFC").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}«»]/gu,"").replace(/\s+/g," ").trim();
+  }
+  /* huella FNV-1a de 32 bits: la misma que calcula generar-audios.py */
+  function huella(t){
+    let h=0x811c9dc5;
+    for(const b of new TextEncoder().encode(t)){ h^=b; h=Math.imul(h,0x01000193)>>>0; }
+    return h.toString(16).padStart(8,"0");
+  }
+  function clip(texto){
+    const t=limpia(texto); if(!/[\p{L}\p{N}]/u.test(t)) return Promise.resolve(null);
+    const h=huella(t);
+    if(!clips.has(h)){
+      clips.set(h,fetch(DIR+h+".mp3")
+        .then(r=>r.ok?r.blob():null)
+        .then(b=>b&&b.size>0?URL.createObjectURL(b):null)
+        .catch(()=>null));
+    }
+    return clips.get(h).then(url=>url?{url,h}:null);
+  }
+  function marcas(h){
+    if(!tiempos) tiempos=fetch(DIR+"tiempos.json").then(r=>r.ok?r.json():{}).catch(()=>({}));
+    return tiempos.then(t=>t[h]||null);
+  }
+  function parar(){
+    try{ el.pause(); }catch(e){}
+    try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  }
+  function toca(url,mio,alTick,velocidad){
+    return new Promise(res=>{
+      let fin=false, raf=0;
+      const acaba=r=>{ if(fin) return; fin=true; cancelAnimationFrame(raf); clearInterval(vig); el.onended=el.onerror=null; res(r); };
+      el.onended=()=>acaba("ok"); el.onerror=()=>acaba("error");
+      el.src=url;
+      const v=velocidad||1;
+      try{ el.defaultPlaybackRate=v; el.playbackRate=v; if("preservesPitch" in el) el.preservesPitch=true; }catch(e){}
+      try{ const p=el.play(); if(p&&p.catch) p.catch(()=>acaba("error")); }catch(e){ acaba("error"); }
+      const vig=setInterval(()=>{ if(mio!==turno){ try{el.pause()}catch(e){} acaba("reemplazada"); } },150);
+      if(alTick){ const paso=()=>{ if(fin) return; alTick(el.currentTime*1000); raf=requestAnimationFrame(paso); }; raf=requestAnimationFrame(paso); }
+    });
+  }
+
+  /* voz del dispositivo (respaldo) */
+  function eligeVoz(){
+    if(!("speechSynthesis" in window)) return;
+    const vs=speechSynthesis.getVoices();
+    for(const p of ["es-cl","es-419","es-mx","es-us","es-es"]){ const v=vs.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(p)); if(v){vozES=v;return;} }
+    vozES=vs.find(v=>v.lang.toLowerCase().startsWith("es"))||null;
+  }
+  if("speechSynthesis" in window){ eligeVoz(); speechSynthesis.onvoiceschanged=eligeVoz; }
+  function sintetiza(t,mio,rapidez){
+    return new Promise(res=>{
+      if(!("speechSynthesis" in window)){ res("ok"); return; }
+      try{ speechSynthesis.cancel(); }catch(e){}
+      let fin=false, arranco=false; const t0=Date.now();
+      const estimado=Math.min(16000,1200+t.length*65);
+      const acaba=r=>{ if(fin) return; fin=true; clearInterval(vig); res(mio===turno?r:"reemplazada"); };
+      const u=new SpeechSynthesisUtterance(t);
+      u.lang=vozES?vozES.lang:"es-CL"; if(vozES) u.voice=vozES;
+      u.rate=rapidez||.9; u.pitch=1.05;
+      u.onstart=()=>{arranco=true}; u.onend=()=>acaba("ok"); u.onerror=()=>acaba("ok");
+      speechSynthesis.speak(u);
+      const vig=setInterval(()=>{
+        if(mio!==turno){ acaba("reemplazada"); return; }
+        const habla=speechSynthesis.speaking||speechSynthesis.pending;
+        if(habla) arranco=true;
+        if(arranco&&!habla&&Date.now()-t0>500){ acaba("ok"); return; }
+        if(!arranco&&Date.now()-t0>1800){ clearInterval(vig); setTimeout(()=>acaba("ok"),Math.max(0,estimado-1800)); }
+      },220);
+    });
+  }
+
+  /* partes: texto o lista de textos que se dicen seguidos.
+     opc.alPalabra(ms, marcas): avisa el avance de la ÚLTIMA parte (para marcar palabras). */
+  async function decir(partes,opc){
+    opc=opc||{};
+    const mio=++turno; parar();
+    const lista=(Array.isArray(partes)?partes:[partes]).map(limpia).filter(t=>/[\p{L}\p{N}]/u.test(t));
+    if(!on||!lista.length) return "silencio";
+    lista.forEach(clip);                  // se piden todas de una vez: suenan sin pausas largas
+    for(let i=0;i<lista.length;i++){
+      const c=await clip(lista[i]);
+      if(mio!==turno) return "reemplazada";
+      const ultima=i===lista.length-1;
+      let r;
+      if(c){
+        let tick=null;
+        if(opc.alPalabra&&ultima){ const T=await marcas(c.h); if(T) tick=ms=>opc.alPalabra(ms,T); }
+        if(mio!==turno) return "reemplazada";
+        r=await toca(c.url,mio,tick);
+        if(r==="error") r=await sintetiza(lista[i],mio);
+      }else if(opc.sinAudio&&ultima){
+        r=await opc.sinAudio(lista[i],mio);
+      }else r=await sintetiza(lista[i],mio);
+      if(r!=="ok"||mio!==turno) return r==="ok"?"reemplazada":r;
+      if(!ultima) await espera(160);
+    }
+    return mio===turno?"ok":"reemplazada";
+  }
+  /* audio que viene dentro del archivo del libro (una página narrada) */
+  async function reproduce(b,alTick){
+    const mio=++turno; parar();
+    if(!on) return "silencio";
+    const url=URL.createObjectURL(b);
+    const r=await toca(url,mio,alTick,lento?.8:1);
+    URL.revokeObjectURL(url);
+    return r;
+  }
+  return {
+    decir, reproduce, clip,
+    sintetiza:(t,mio)=>sintetiza(t,mio,lento?.72:.9),
+    nuevoTurno(){ turno++; parar(); return turno; },
+    calla(){ turno++; parar(); },
+    get turno(){ return turno; },
+    get lento(){ return lento; }, set lento(v){ lento=!!v; },
+    get on(){ return on; }, set on(v){ on=v; if(!v){ turno++; parar(); } }
+  };
+})();
+const dice=(p,o)=>Voz.decir(p,o);
+const calla=()=>Voz.calla();
+
+/* ================== SONIDO ================== */
+let ctx=null;
+function audio(){
+  if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } }
+  if(ctx&&ctx.state==="suspended"){ try{ctx.resume()}catch(e){} }
+  return ctx;
+}
+function pito(f,dur,ret,tipo,vol){
+  const c=audio(); if(!c||!Voz.on) return;
+  const o=c.createOscillator(), g=c.createGain(); const t=c.currentTime+(ret||0);
+  o.type=tipo||"sine"; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+const sAcierto=()=>{pito(523,.18,0,"triangle");pito(659,.18,.1,"triangle");pito(784,.3,.2,"triangle")};
+const sError=()=>{pito(330,.18,0,"sine",.15);pito(262,.28,.14,"sine",.15)};
+const sClic=()=>pito(880,.06,0,"sine",.08);
+const sHoja=()=>pito(660,.05,0,"sine",.05);
+const sFanfarria=()=>{[523,659,784,1047].forEach((f,i)=>pito(f,.25,i*.13,"triangle"));pito(1319,.5,.55,"triangle")};
+
+function confeti(){
+  if(reducido()) return;
+  const cosas=["⭐","🦋","🐛","✨","🌟","💛"];
+  for(let i=0;i<14;i++){
+    const c=el("span",{class:"confeti","aria-hidden":"true"},cosas[i%cosas.length]);
+    c.style.left=(Math.random()*95)+"vw"; c.style.animationDelay=(Math.random()*.4)+"s";
+    document.body.append(c); setTimeout(()=>c.remove(),2200);
+  }
+}
+
+/* ================== PROGRESO ================== */
+const CLAVE="la-cuncuna-filomena:v1";
+let prog={};
+try{ prog=JSON.parse(localStorage.getItem(CLAVE)||"{}")||{}; }catch(e){ prog={}; }
+function guarda(){ try{ localStorage.setItem(CLAVE,JSON.stringify(prog)); }catch(e){} }
+let totalEstrellas=0;
+function pintaCuenta(){ $("#cuenta").textContent="⭐ "+totalEstrellas; }
+function recalcula(){ totalEstrellas=0; for(const k in prog) totalEstrellas+=(prog[k]&&prog[k].est)||0; pintaCuenta(); }
+
+/* ================== PANTALLAS ================== */
+function pantalla(id){
+  for(const p of ["pInicio","pLibro","pJuego","pFinal"]) $("#"+p).hidden=(p!==id);
+  $("#marco").classList.toggle("ancho",id==="pLibro");
+  window.scrollTo(0,0);
+}
+
+const UNIDAD={cuento:"partes",elige:"preguntas",vf:"frases",orden:"escenas",silabas:"palabras",ensayo:"preguntas para decir"};
+function pintaInicio(){
+  const f=$("#misiones"); f.textContent="";
+  let hechas=0;
+  MISIONES.forEach((m,i)=>{
+    const hecha=prog[m.id]&&prog[m.id].hecha; if(hecha) hechas++;
+    const b=el("button",{class:"cuadro"+(hecha?" hecho":"")+(m.largo?" largo":""),
+      "aria-label":m.nombre+(hecha?", terminada":""),onclick:()=>{sClic();abrir(i)}},
+      el("span",{class:"emo","aria-hidden":"true"},m.e),
+      el("span",{},el("span",{class:"nom"},m.nombre),
+        el("span",{class:"est"},hecha?"Anillo listo · "+prog[m.id].est+" ⭐":m.items.length+" "+(m.unidad||UNIDAD[m.tipo]))));
+    f.append(b);
+  });
+  const todas=hechas===MISIONES.length;
+  const c=$("#cuncuna"); c.textContent="";
+  c.append(el("span",{class:"cabeza-c","aria-hidden":"true"},todas?"🦋":"🐛"));
+  MISIONES.forEach(m=>c.append(el("span",{class:"anillo"+(prog[m.id]&&prog[m.id].hecha?" ok":""),"aria-hidden":"true"})));
+  c.append(el("span",{class:"cuenta-c","aria-hidden":"true"},hechas+"/"+MISIONES.length));
+  c.setAttribute("aria-label","La cuncuna tiene "+hechas+" de "+MISIONES.length+" anillos");
+  $("#trofeo").hidden=!todas;
+  recalcula();
+}
+
+/* ================== MOTOR DE MISIONES ================== */
+let M=null, mi=0, idx=0, estrellas=0, resuelto=false, avanceTimer=null, errores=0;
+const zona=()=>$("#zona");
+
+function abrir(i,pagina){
+  audio(); M=MISIONES[i]; mi=i; idx=pagina||0; estrellas=0; oidas=new Set();
+  $("#titMision").textContent=M.e+" "+M.nombre;
+  pantalla("pJuego");
+  if(M.tipo==="orden"){ prepOrden(); }
+  render(!pagina);
+}
+function puntos(){
+  const p=$("#puntos"); p.textContent="";
+  const hechos=M.tipo==="orden"?ord.paso:idx;
+  M.items.forEach((_,k)=>p.append(el("i",{class:M.tipo==="cuento"?(oidas.has(k)?"ok":(k===idx?"ya":"")):(k<hechos?"ok":(k===hechos?"ya":""))})));
+}
+function render(conIntro){
+  clearTimeout(avanceTimer); resuelto=false; errores=0;
+  zona().textContent=""; puntos();
+  const pre=conIntro?[M.intro]:[];
+  if(M.tipo==="cuento") rCuento(pre);
+  else if(M.tipo==="elige") rElige(pre);
+  else if(M.tipo==="vf") rVF(pre);
+  else if(M.tipo==="silabas") rSil(pre);
+  else if(M.tipo==="orden") rOrden(pre);
+  else if(M.tipo==="ensayo") rEnsayo(pre);
+}
+function tarjetaPregunta(emoji,texto,voz){
+  return el("div",{class:"tarjeta"},
+    el("div",{class:"pregunta"},
+      emoji?el("span",{class:"grande","aria-hidden":"true"},emoji):null,
+      el("p",{id:"txtPreg"},texto),
+      el("button",{class:"oir","aria-label":"Escuchar otra vez",onclick:()=>dice(voz())},"🔊")));
+}
+function aviso(tipo,titulo,txt){
+  const v=$("#aviso"); if(v) v.remove();
+  const a=el("div",{class:"aviso "+tipo,id:"aviso",role:"status"},titulo?el("b",{},titulo):null,txt);
+  const card=zona().querySelector(".tarjeta"), fila=card.querySelector(".fila");
+  if(fila) fila.after(a); else card.append(a);
+  anima(a,"salta"); return a;
+}
+function gana(dato,vozExtra){
+  resuelto=true; estrellas++; totalEstrellas++; pintaCuenta();
+  sAcierto(); confeti();
+  const a=animo();
+  aviso("dato",a,dato);
+  cierra([a].concat(vozExtra||[dato]));
+}
+function falla(pista,nodo,vozPista){
+  errores++; sError(); if(nodo) anima(nodo,"sacude");
+  const c=casi();
+  aviso("casi",null,c+" "+pista);
+  dice([c].concat(vozPista||[pista]));
+}
+/* único punto que avanza: botón Siguiente + avance solo cuando la voz terminó */
+function cierra(vozPartes){
+  const acc=el("div",{class:"acciones"},el("button",{class:"btn hoja",id:"sig",onclick:siguiente},"Siguiente ▶️"));
+  zona().querySelector(".tarjeta").append(acc);
+  const largo=vozPartes.join(" ").length;
+  const yo=idx+"|"+(M&&M.id), t0=Date.now(), minimo=Math.min(9000,2200+largo*45);
+  $("#sig").focus({preventScroll:true});
+  dice(vozPartes).then(r=>{
+    if(r==="reemplazada") return;
+    const falta=Math.max(0,minimo-(Date.now()-t0));
+    avanceTimer=setTimeout(()=>{ if(resuelto&&yo===idx+"|"+(M&&M.id)&&!$("#pJuego").hidden) siguiente(); },falta+600);
+  });
+}
+function siguiente(){
+  clearTimeout(avanceTimer); calla();
+  if(M.tipo==="orden"){ termina(); return; }
+  if(M.tipo==="cuento"){ cuentaPagina(); }
+  idx++;
+  if(idx>=M.items.length) termina(); else render(false);
+}
+function termina(){
+  clearTimeout(avanceTimer);
+  const antes=prog[M.id]?prog[M.id].est:0;
+  prog[M.id]={hecha:true,est:Math.max(antes,estrellas)}; guarda(); recalcula();
+  $("#lamina").textContent=M.e; anima($("#lamina"),"salta");
+  $("#finTit").textContent=FR.misionCumplida;
+  $("#finTxt").textContent=FR.anilloNuevo;
+  $("#finEst").textContent="⭐".repeat(estrellas);
+  pantalla("pFinal"); sFanfarria(); confeti();
+  const todas=MISIONES.every(m=>prog[m.id]&&prog[m.id].hecha);
+  dice([FR.misionCumplida,FR.anilloNuevo,todas?FR.todoListo:FR.volverCuncuna]);
+  $("#btnVolver").focus({preventScroll:true});
+}
+
+/* ---- palabras que se marcan mientras se leen (historia y libro) ---- */
+function palabras(texto,cont){
+  return texto.split(/\s+/).filter(Boolean).map((w,k)=>{
+    if(k) cont.append(" ");
+    const sp=el("span",{},w); cont.append(sp); return sp;
+  });
+}
+const norm=w=>w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ]/g,"");
+/* empareja las marcas de tiempo de la voz con las palabras escritas */
+function alinea(T,spans){
+  const m=[]; let j=0;
+  for(const [, , w] of T){
+    const n=norm(w); let k=j;
+    while(k<spans.length&&k<j+4&&norm(spans[k].textContent)!==n) k++;
+    if(k<spans.length&&k<j+4){ m.push(k); j=k+1; } else { m.push(Math.min(j,spans.length-1)); j++; }
+  }
+  return m;
+}
+/* sin audio grabado: la voz del dispositivo lee frase por frase y marca la frase */
+async function leeFrases(spans,mio,alMarcar){
+  let ini=0;
+  for(let k=0;k<spans.length;k++){
+    if(!/[.!?…:”"]$/.test(spans[k].textContent)&&k<spans.length-1) continue;
+    const grupo=spans.slice(ini,k+1); ini=k+1;
+    const txt=grupo.map(x=>x.textContent).join(" ");
+    if(!/[\p{L}\p{N}]/u.test(txt)) continue;
+    spans.forEach(x=>x.classList.remove("leyendo")); grupo.forEach(x=>x.classList.add("leyendo"));
+    if(alMarcar) alMarcar(grupo[0]);
+    const rr=await Voz.sintetiza(txt,mio);
+    if(rr!=="ok"||mio!==Voz.turno) return "reemplazada";
+  }
+  return "ok";
+}
+
+/* ---- la historia en 8 partes ---- */
+let cuentoAuto=true, hoja=0, oidas=new Set();
+function cuentaPagina(){
+  if(oidas.has(idx)) return;
+  oidas.add(idx); estrellas++; totalEstrellas++; pintaCuenta();
+}
+function rCuento(pre){
+  const it=M.items[idx], ultima=idx===M.items.length-1, mia=++hoja;
+  const caps=el("div",{class:"capitulos",role:"group","aria-label":"Partes de la historia"});
+  PARTES.forEach((p,k)=>{
+    caps.append(el("button",{class:"capchip"+(oidas.has(k)?" visto":""),"aria-current":String(k===idx),
+      onclick:()=>{ if(k===idx) return; calla(); clearTimeout(avanceTimer); idx=k; render(false); }},p.e+" "+(k+1)));
+  });
+  const txt=el("p",{class:"relato",id:"txtPreg"});
+  const spans=palabras(it.t,txt);
+  const card=el("div",{class:"tarjeta"},
+    el("div",{class:"escenario","aria-hidden":"true"},it.ee),
+    el("p",{class:"pagina"},"Parte "+(idx+1)+" de "+PARTES.length+" · "+it.titulo),
+    txt);
+  const bAtras=el("button",{class:"btn agua chico","aria-label":"Parte anterior",onclick:()=>{ if(idx>0){ calla(); clearTimeout(avanceTimer); idx--; render(false);} }},"◀️");
+  if(idx===0) bAtras.disabled=true;
+  const bOir=el("button",{class:"btn agua chico","aria-label":"Escuchar otra vez",onclick:()=>{ clearTimeout(avanceTimer); lee([]); }},"🔊");
+  const bSig=el("button",{class:"btn hoja",id:"sig",onclick:siguiente},ultima?"Terminar ✔️":"Siguiente ▶️");
+  const bAuto=el("button",{class:"btn agua ancho","aria-pressed":String(cuentoAuto),style:"margin-top:12px"},"");
+  const pintaAuto=()=>{ bAuto.textContent=cuentoAuto?"⏸️ Pasar las partes yo":"▶️ Que las partes pasen solas"; bAuto.setAttribute("aria-pressed",String(cuentoAuto)); };
+  bAuto.addEventListener("click",()=>{ cuentoAuto=!cuentoAuto; pintaAuto(); if(!cuentoAuto) clearTimeout(avanceTimer); });
+  pintaAuto();
+  card.append(el("div",{class:"acciones"},bAtras,bOir,bSig),bAuto);
+  if(Libro.guardado()) card.append(el("button",{class:"btn agua ancho",style:"margin-top:8px",
+    onclick:()=>{ calla(); clearTimeout(avanceTimer); Libro.abrir({pagina:it.desde,volver:"pJuego"}); }},"📖 Ver esta parte en el libro"));
+  if(idx===0) card.append(el("p",{class:"aclara"},"La historia está contada con otras palabras. Para la prueba, escucha también el libro."));
+  zona().append(caps,card);
+
+  const limpiaMarca=()=>spans.forEach(x=>x.classList.remove("leyendo"));
+  async function lee(antes){
+    if(mia!==hoja) return;
+    const partes=antes.slice(); partes.push("Parte "+(idx+1)+": "+it.titulo+"."); partes.push(it.t);
+    let mapa=null, actual=-1;
+    const r=await dice(partes,{
+      /* con voz natural: se marca cada palabra en el momento en que se dice */
+      alPalabra:(ms,T)=>{
+        if(mia!==hoja) return;
+        if(!mapa) mapa=alinea(T,spans);
+        let k=-1; for(let i=0;i<T.length&&T[i][0]<=ms;i++) k=i;
+        const s=k<0?-1:mapa[k];
+        if(s!==actual){ if(actual>=0&&spans[actual]) spans[actual].classList.remove("leyendo"); if(s>=0) spans[s].classList.add("leyendo"); actual=s; }
+      },
+      sinAudio:(t,mio)=>leeFrases(spans,mio)
+    });
+    if(mia!==hoja) return;
+    limpiaMarca();
+    if(r!=="ok") return;
+    if(cuentoAuto&&!$("#pJuego").hidden) avanceTimer=setTimeout(()=>{ if(mia===hoja&&!$("#pJuego").hidden) siguiente(); },1300);
+  }
+  lee(pre);
+}
+
+/* ---- elige ---- */
+function rElige(pre){
+  const it=M.items[idx];
+  const ops=baraja(it.ops.map((o,k)=>({e:o[0],t:o[1],ok:k===0})));
+  const vozPreg=()=>[it.q].concat(ops.map(o=>o.t));
+  const card=tarjetaPregunta(it.e,it.q,vozPreg);
+  const cont=el("div",{class:"opciones"});
+  ops.forEach(o=>{
+    const b=el("button",{class:"op"+(o.e?"":" solo"),"data-ok":o.ok?"1":"0"},o.e?el("span",{class:"e","aria-hidden":"true"},o.e):null,o.t);
+    b.addEventListener("click",()=>{
+      if(resuelto||b.classList.contains("no")) return;
+      if(o.ok){ b.classList.add("bien"); cont.querySelectorAll(".op").forEach(x=>x.disabled=true); gana(it.dato); }
+      else{ b.classList.add("no"); b.setAttribute("aria-disabled","true"); falla(it.pista,b); }
+    });
+    cont.append(b);
+  });
+  card.append(cont); zona().append(card);
+  dice(pre.concat(vozPreg()));
+}
+
+/* ---- verdadero / falso ---- */
+function rVF(pre){
+  const it=M.items[idx];
+  const voz=()=>[FR.pasoPregunta,it.f];
+  const card=tarjetaPregunta(it.e,it.f,voz);
+  const cont=el("div",{class:"opciones vf"});
+  [[true,"✅","Sí pasó"],[false,"❌","No pasó"]].forEach(([val,e,t])=>{
+    const b=el("button",{class:"op","data-ok":val===it.v?"1":"0"},el("span",{class:"e","aria-hidden":"true"},e),t);
+    b.addEventListener("click",()=>{
+      if(resuelto||b.classList.contains("no")) return;
+      if(val===it.v){ b.classList.add("bien"); cont.querySelectorAll(".op").forEach(x=>x.disabled=true); gana(it.dato); }
+      else{ b.classList.add("no"); falla(it.v?FR.siPaso:FR.noPaso,b); }
+    });
+    cont.append(b);
+  });
+  card.append(cont); zona().append(card);
+  dice(pre.concat(voz()));
+}
+
+/* ---- sílabas ---- */
+function rSil(pre){
+  const it=M.items[idx]; let pos=0;
+  const voz=()=>[FR.armaPalabra,it.p];
+  const card=tarjetaPregunta(it.e,"Arma la palabra que escuchas.",voz);
+  const huecos=el("div",{class:"huecos","aria-label":"Palabra de "+it.s.length+" sílabas"});
+  it.s.forEach(()=>huecos.append(el("span",{class:"hueco"},"")));
+  const banco=el("div",{class:"banco"});
+  const fichas=baraja(it.s.map((s,k)=>({s,k})).concat(it.d.map(s=>({s,k:-1}))));
+  fichas.forEach(f=>{
+    const b=el("button",{class:"sil","data-k":String(f.k)},f.s);
+    b.addEventListener("click",()=>{
+      if(resuelto||b.disabled) return;
+      if(f.s===it.s[pos]){
+        huecos.children[pos].textContent=f.s; huecos.children[pos].classList.add("lleno");
+        anima(huecos.children[pos],"salta"); b.disabled=true; sClic(); pos++;
+        if(pos>=it.s.length){ banco.querySelectorAll(".sil").forEach(x=>x.disabled=true); gana("«"+it.p+"». "+it.dato,[it.p,it.dato]); }
+        else dice(f.s);
+      }else{
+        falla("Escucha otra vez: "+it.s.join("… ")+".",b,[FR.escuchaOtraVez].concat(it.s));
+      }
+    });
+    banco.append(b);
+  });
+  card.append(huecos,banco); zona().append(card);
+  dice(pre.concat(voz()));
+}
+
+/* ---- orden (escenas de la historia o pasos de la canción) ---- */
+let ord={paso:0,orden:[]};
+function prepOrden(){ ord={paso:0,orden:baraja(M.items.map((x,k)=>k))}; }
+function vozOrden(){ return ord.paso===0?M.preg[0]:M.preg[1]; }
+function rOrden(pre){
+  const card=el("div",{class:"tarjeta"},
+    el("div",{class:"pregunta"},el("span",{class:"grande","aria-hidden":"true"},M.e),
+      el("p",{id:"txtPreg"},"Toca las escenas en orden: "+M.preg[0].toLowerCase()),
+      el("button",{class:"oir","aria-label":"Escuchar otra vez",onclick:()=>dice(vozOrden())},"🔊")));
+  const fila=el("div",{class:"fila","aria-hidden":"true",style:"--n:"+M.items.length});
+  M.items.forEach((_,k)=>fila.append(el("span",{},String(k+1))));
+  const grid=el("div",{class:"escenas"});
+  ord.orden.forEach(k=>{
+    const it=M.items[k];
+    const b=el("button",{class:"op","data-k":String(k)},el("span",{class:"e","aria-hidden":"true"},it.e),it.t);
+    const oreja=el("button",{class:"mini","aria-label":"Escuchar: "+it.t},"👂");
+    oreja.addEventListener("click",ev=>{ev.stopPropagation();dice(it.t)});
+    const caja=el("div",{class:"escena"},b,oreja);
+    b.addEventListener("click",()=>{
+      if(resuelto||caja.classList.contains("usada")) return;
+      if(k===ord.paso){
+        const casilla=fila.children[ord.paso];
+        casilla.textContent=it.e; casilla.classList.add("lleno");
+        anima(casilla,"salta");
+        caja.classList.add("usada"); b.disabled=true; oreja.disabled=true;
+        estrellas++; totalEstrellas++; pintaCuenta(); sClic();
+        grid.querySelectorAll(".pistaluz").forEach(x=>x.classList.remove("pistaluz"));
+        ord.paso++; errores=0; puntos();
+        if(ord.paso>=M.items.length){
+          resuelto=true; sAcierto(); confeti(); const a=animo();
+          aviso("dato",a,M.dato); cierra([a,M.dato]);
+        }else dice([ORD[ord.paso-1]||"Después",it.t]);
+      }else{
+        if(k>ord.paso) falla(FR.despues,b); else falla(FR.yaPaso,b);
+        if(errores>=2){
+          const bien=grid.querySelector('.op[data-k="'+ord.paso+'"]');
+          if(bien){ bien.classList.add("pistaluz"); }
+        }
+      }
+    });
+    grid.append(caja);
+  });
+  card.append(fila,grid); zona().append(card);
+  dice(pre.concat([vozOrden()]));
+}
+
+/* ---- ensayo oral ---- */
+function rEnsayo(pre){
+  const it=M.items[idx];
+  const voz=()=>[it.q];
+  const card=tarjetaPregunta(it.e,it.q,voz);
+  const acc=el("div",{class:"acciones"});
+  const bIdea=el("button",{class:"btn agua"},"💡 Una idea");
+  const bDije=el("button",{class:"btn hoja"},"🎤 ¡Ya lo dije!");
+  bIdea.addEventListener("click",()=>{
+    const v=$("#idea"); if(v) v.remove();
+    const a=el("div",{class:"aviso casi",id:"idea"},"Podrías decir: "+it.idea);
+    card.insertBefore(a,acc); dice([FR.podriasDecir,it.idea,FR.ahoraDilo]);
+  });
+  bDije.addEventListener("click",()=>{
+    if(resuelto) return; acc.remove(); const v=$("#idea"); if(v) v.remove();
+    gana(FR.ensayoDato,[FR.ensayoBien]);
+  });
+  acc.append(bIdea,bDije); card.append(acc); zona().append(card);
+  dice(pre.concat(voz()));
+}
+
+/* ================== EL LIBRO INTERACTIVO ==================
+   Lineamiento de las lecturas domiciliarias: muestra las páginas tal como vienen en
+   el libro y, apenas se entra a una página, la narra sola marcando cada palabra.
+   «Pasa las páginas sola» avanza al terminar cada página; si se apaga, ella pasa
+   las páginas y cada una igual se narra al llegar.
+
+   Las páginas, el texto y la voz vienen en el archivo …-libro.zip, que un adulto
+   elige una vez y queda guardado en este dispositivo (IndexedDB): el libro tiene
+   derechos de autor y nunca se sube al repositorio público. El .zip lo arma
+   Claude a partir del PDF y la voz se agrega con herramientas/narrar-libro.py.
+   Se lee sin librerías: solo se saca de él la parte que se necesita. */
+const Libro=(()=>{
+  const BASE="la-cuncuna-filomena-libro", MARCA="la-cuncuna-filomena:libro", PAG="la-cuncuna-filomena:pagina";
+  let zip=null, indice=null, libro=null, i=0, auto=true, cargado=false, volverA="pInicio", vuelta=0, spans=[];
+  const urls=new Map();
+
+  /* ---- almacenamiento local ---- */
+  function bd(){
+    return new Promise((res,rej)=>{
+      const r=indexedDB.open(BASE,1);
+      r.onupgradeneeded=()=>r.result.createObjectStore("cosas");
+      r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+    });
+  }
+  async function op(modo,fn){
+    const db=await bd();
+    return new Promise((res,rej)=>{
+      const tx=db.transaction("cosas",modo), q=fn(tx.objectStore("cosas"));
+      tx.oncomplete=()=>res(q&&q.result); tx.onerror=()=>rej(tx.error);
+    });
+  }
+  const lee=k=>op("readonly",s=>s.get(k)), pon=(k,v)=>op("readwrite",s=>s.put(v,k));
+  const guardado=()=>{ try{ return localStorage.getItem(MARCA)==="1"; }catch(e){ return false; } };
+  const marca=v=>{ try{ v?localStorage.setItem(MARCA,"1"):localStorage.removeItem(MARCA); }catch(e){} };
+  const recuerda=k=>{ try{ localStorage.setItem(PAG,String(k)); }catch(e){} };
+  const ultimaVista=()=>{ try{ return +localStorage.getItem(PAG)||0; }catch(e){ return 0; } };
+
+  /* ---- el .zip: se lee el índice del final y cada archivo se corta cuando hace falta ---- */
+  async function abreZip(blob){
+    const n=blob.size, cola=Math.min(n,65557);
+    const fin=new DataView(await blob.slice(n-cola).arrayBuffer());
+    let e=-1;
+    for(let k=cola-22;k>=0;k--){ if(fin.getUint32(k,true)===0x06054b50){ e=k; break; } }
+    if(e<0) throw new Error("no es un zip");
+    const total=fin.getUint16(e+10,true), tam=fin.getUint32(e+12,true), ini=fin.getUint32(e+16,true);
+    const cd=new DataView(await blob.slice(ini,ini+tam).arrayBuffer());
+    const dec=new TextDecoder(), idx=new Map(); let p=0;
+    for(let k=0;k<total;k++){
+      if(cd.getUint32(p,true)!==0x02014b50) throw new Error("zip dañado");
+      const metodo=cd.getUint16(p+10,true), comp=cd.getUint32(p+20,true);
+      const ln=cd.getUint16(p+28,true), lx=cd.getUint16(p+30,true), lc=cd.getUint16(p+32,true), loc=cd.getUint32(p+42,true);
+      const nombre=dec.decode(new Uint8Array(cd.buffer,cd.byteOffset+p+46,ln));
+      if(!nombre.startsWith("__MACOSX/")) idx.set(nombre.replace(/^[^/]+\/(?=libro\.json$|paginas\/|audio\/)/,""),{metodo,comp,loc});
+      p+=46+ln+lx+lc;
+    }
+    return idx;
+  }
+  async function saca(nombre,tipo){
+    const f=indice&&indice.get(nombre); if(!f) return null;
+    const h=new DataView(await zip.slice(f.loc,f.loc+30).arrayBuffer());
+    const ini=f.loc+30+h.getUint16(26,true)+h.getUint16(28,true);
+    const trozo=zip.slice(ini,ini+f.comp,tipo);
+    if(f.metodo===0) return trozo;
+    if(f.metodo===8&&window.DecompressionStream){
+      const b=await new Response(trozo.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+      return new Blob([b],{type:tipo});
+    }
+    throw new Error("compresión no soportada");
+  }
+
+  async function carga(blob){
+    const idx=await abreZip(blob);
+    zip=blob; indice=idx;
+    const j=await saca("libro.json","application/json");
+    if(!j) throw new Error("sin libro.json");
+    const l=JSON.parse(await j.text());
+    if(!l||!Array.isArray(l.paginas)||!l.paginas.length) throw new Error("libro vacío");
+    if(l.id&&l.id!==DATOS.libro.id){ const er=new Error("otro libro"); er.titulo=l.titulo; throw er; }
+    libro=l; cargado=true;
+    for(const u of urls.values()) u.then(x=>x&&URL.revokeObjectURL(x)).catch(()=>{});
+    urls.clear();
+  }
+
+  /* ---- páginas ---- */
+  function imagen(k){
+    if(urls.has(k)) return urls.get(k);
+    const pr=saca(libro.paginas[k].img,"image/jpeg").then(b=>b?URL.createObjectURL(b):null);
+    urls.set(k,pr);
+    /* solo unas pocas páginas listas en memoria, para no llenar el iPhone */
+    if(urls.size>8){ for(const [kk,u] of urls){ if(Math.abs(kk-k)>3){ urls.delete(kk); u.then(x=>x&&URL.revokeObjectURL(x)).catch(()=>{}); if(urls.size<=8) break; } } }
+    return pr;
+  }
+  const textoPlano=p=>String(p.texto||"").split("\n").map(l=>l.replace(/^>\s?/,"").trim()).filter(Boolean).join(" ");
+  function pintaTexto(p){
+    const box=$("#libroTexto"); box.textContent=""; box.scrollTop=0; spans=[];
+    const lineas=String(p.texto||"").split("\n").filter(l=>l.trim());
+    if(!lineas.length){ box.append(el("p",{class:"sin"},"🖼️ "+FR.paginaSinTexto)); return; }
+    for(const l of lineas){
+      const verso=/^>/.test(l);
+      const par=el("p",verso?{class:"verso"}:{});
+      spans.push(...palabras(l.replace(/^>\s?/,""),par));
+      box.append(par);
+    }
+  }
+  function aLaVista(sp){
+    const c=$("#libroTexto"); if(!sp||c.scrollHeight<=c.clientHeight+2) return;
+    const y=sp.offsetTop, h=sp.offsetHeight;
+    if(y<c.scrollTop+8||y+h>c.scrollTop+c.clientHeight-8) c.scrollTop=Math.max(0,y-c.clientHeight/3);
+  }
+  const limpiaMarca=()=>spans.forEach(x=>x.classList.remove("leyendo"));
+  const parteDe=p=>p.n?PARTES.findIndex(c=>p.n>=c.desde&&p.n<=c.hasta):-1;
+  const ultima=()=>i===libro.paginas.length-1;
+
+  function chips(){
+    const box=$("#libroCaps"); box.textContent="";
+    box.append(el("button",{class:"capchip",onclick:()=>{ parar(); ve(0); }},"📕 Portada"));
+    PARTES.forEach(c=>{
+      const k=libro.paginas.findIndex(p=>p.n===c.desde);
+      if(k>=0) box.append(el("button",{class:"capchip",onclick:()=>{ parar(); ve(k); }},c.e+" "+c.titulo));
+    });
+  }
+  function marcaChip(){
+    const ci=parteDe(libro.paginas[i]);
+    const bs=$("#libroCaps").querySelectorAll(".capchip");
+    bs.forEach((b,n)=>{ const yo=n===0?ci<0&&i<2:n-1===ci; b.setAttribute("aria-current",String(yo)); if(yo&&b.scrollIntoView) b.scrollIntoView({block:"nearest",inline:"center"}); });
+  }
+  async function ve(k){
+    k=Math.max(0,Math.min(libro.paginas.length-1,k)); i=k; const mia=++vuelta;
+    recuerda(k);
+    const p=libro.paginas[i], ci=parteDe(p);
+    $("#libroPag").textContent=(p.n?"Página "+p.n:p.et||"")+(ci>=0?" · "+PARTES[ci].titulo:"");
+    $("#libroAnt").disabled=i===0; $("#libroSig").disabled=ultima();
+    $("#libroMisiones").hidden=!ultima();
+    marcaChip(); pintaTexto(p);
+    $("#libroCargando").hidden=false;
+    try{
+      const url=await imagen(i);
+      if(mia!==vuelta) return;
+      const img=$("#libroImg"); if(url) img.src=url; img.alt=p.n?"Página "+p.n+" del libro":(p.et||"Página del libro");
+      anima(img,"salta");
+    }catch(e){ if(mia===vuelta) $("#libroPag").textContent="No se pudo mostrar esta página."; }
+    if(mia!==vuelta) return;
+    $("#libroCargando").hidden=true;
+    imagen(Math.min(i+1,libro.paginas.length-1)); if(i>0) imagen(i-1);
+    leePagina();
+  }
+  function parar(){ vuelta++; calla(); limpiaMarca(); }
+  const paso=d=>{ if(!libro||i+d<0||i+d>=libro.paginas.length) return; parar(); sHoja(); ve(i+d); };
+
+  /* narra la página actual: voz natural del archivo del libro o, si no tiene, la del dispositivo */
+  async function leePagina(){
+    const mia=vuelta, p=libro.paginas[i], t=textoPlano(p);
+    limpiaMarca();
+    if(!t){ if(auto) siguienteSola(mia,2600); return; }
+    if(!Voz.on){ if(auto) siguienteSola(mia,Math.min(20000,2500+t.length*55)); return; }
+    let r="ok";
+    const b=p.audio?await saca(p.audio,"audio/mpeg").catch(()=>null):null;
+    if(mia!==vuelta) return;
+    if(b){
+      const mapa=Array.isArray(p.marcas)&&p.marcas.length?alinea(p.marcas,spans):null;
+      let actual=-1;
+      r=await Voz.reproduce(b,mapa?ms=>{
+        if(mia!==vuelta) return;
+        let k=-1; for(let n=0;n<p.marcas.length&&p.marcas[n][0]<=ms;n++) k=n;
+        const s=k<0?-1:mapa[k];
+        if(s!==actual){ if(actual>=0&&spans[actual]) spans[actual].classList.remove("leyendo"); if(s>=0&&spans[s]){ spans[s].classList.add("leyendo"); aLaVista(spans[s]); } actual=s; }
+      }:null);
+    }
+    if(!b||r==="error"){
+      const mio=Voz.nuevoTurno();
+      if(mia!==vuelta) return;
+      r=await leeFrases(spans,mio,aLaVista);
+    }
+    if(mia!==vuelta) return;
+    limpiaMarca();
+    if(r==="ok"&&auto) siguienteSola(mia,1200);
+  }
+  function siguienteSola(mia,ms){
+    setTimeout(()=>{
+      if(mia!==vuelta||!auto||$("#pLibro").hidden) return;
+      if(ultima()){ ponAuto(false); dice(FR.finLibro); return; }
+      sHoja(); ve(i+1);
+    },ms);
+  }
+  function ponAuto(v){
+    auto=v; const b=$("#libroAuto");
+    b.setAttribute("aria-pressed",String(v));
+    b.textContent=v?"▶️ Pasa sola":"✋ Las paso yo";
+  }
+  function ponLento(v){
+    Voz.lento=v; const b=$("#libroLento");
+    b.setAttribute("aria-pressed",String(v));
+  }
+  function estado(){
+    const conTexto=libro.paginas.filter(p=>textoPlano(p)).length;
+    const conVoz=libro.paginas.filter(p=>p.audio&&indice.has(p.audio)).length;
+    $("#libroEstado").textContent="«"+(libro.titulo||"Libro")+"» está guardado en este dispositivo: "+libro.paginas.length+" páginas. "+
+      (conVoz?"Voz natural en "+conVoz+" de "+conTexto+" páginas con texto.":"Todavía sin voz natural: se usa la voz del dispositivo. Para agregarla, en el computador corre  python herramientas/narrar-libro.py privado/libros/"+DATOS.libro.archivo+"  y vuelve a elegir el archivo.");
+  }
+
+  async function elegido(f){
+    const msg=$("#libroMsg"); msg.textContent="Abriendo el libro…";
+    try{
+      await carga(f);
+      try{ await pon("zip",f); marca(true); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }
+      catch(e){ msg.textContent="Se abrió, pero este navegador no deja guardarlo: habrá que elegirlo otra vez la próxima vez."; }
+      $("#libroAdultos").open=false;
+      muestraVisor(0);
+    }catch(e){
+      msg.textContent=e.titulo?"Ese archivo es de otro libro («"+e.titulo+"»). Elige "+DATOS.libro.archivo+".":
+        "Ese archivo no parece ser el libro. Elige "+DATOS.libro.archivo+".";
+      if(!$("#libroVisor").hidden){ $("#libroEstado").textContent=msg.textContent; }
+    }
+  }
+  function muestraVisor(k){
+    $("#libroVacio").hidden=true; $("#libroVisor").hidden=false;
+    chips(); estado(); ve(k);
+  }
+
+  async function abrirLibro(opc){
+    opc=opc||{}; volverA=opc.volver||"pInicio";
+    calla(); pantalla("pLibro"); ponAuto(true); $("#libroPag").textContent="📖 El libro";
+    const destino=()=>{
+      if(opc.pagina!==undefined){ const k=libro.paginas.findIndex(p=>p.n===opc.pagina); if(k>=0) return k; }
+      const u=ultimaVista(); return u>0&&u<libro.paginas.length-1?u:0;
+    };
+    if(cargado){ muestraVisor(destino()); return; }
+    $("#libroVisor").hidden=true; $("#libroVacio").hidden=false; $("#libroMsg").textContent="";
+    if(guardado()){
+      $("#libroMsg").textContent="Abriendo el libro…";
+      try{ const f=await lee("zip"); if(f){ await carga(f); $("#libroMsg").textContent=""; muestraVisor(destino()); return; } }catch(e){}
+      marca(false); $("#libroMsg").textContent="";
+    }
+    dice(FR.sinLibro);
+  }
+
+  /* ---- eventos ---- */
+  const elegir=()=>$("#libroArchivo").click();
+  $("#libroElegir").addEventListener("click",elegir);
+  $("#libroCambiar").addEventListener("click",()=>{ parar(); ponAuto(false); elegir(); });
+  $("#libroArchivo").addEventListener("change",e=>{ const f=e.target.files&&e.target.files[0]; if(f) elegido(f); e.target.value=""; });
+  $("#libroAnt").addEventListener("click",()=>paso(-1));
+  $("#libroSig").addEventListener("click",()=>paso(1));
+  $("#libroOir").addEventListener("click",()=>{ parar(); leePagina(); });
+  $("#libroAuto").addEventListener("click",()=>{ ponAuto(!auto); if(auto){ parar(); leePagina(); } });
+  $("#libroLento").addEventListener("click",()=>{ ponLento(!Voz.lento); parar(); leePagina(); });
+  $("#libroMisiones").addEventListener("click",()=>{ parar(); ponAuto(false); pintaInicio(); pantalla("pInicio"); });
+  $("#libroAlResumen").addEventListener("click",()=>{ calla(); abrir(iHistoria); });
+  $("#libroVolver").addEventListener("click",()=>{
+    parar(); ponAuto(false);
+    if(volverA==="pJuego"&&M){ pantalla("pJuego"); render(false); } else { pintaInicio(); pantalla("pInicio"); }
+  });
+  $("#libroHoja").addEventListener("click",e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    paso(e.clientX-r.left<r.width/2?-1:1);
+  });
+  let x0=null;
+  $("#libroHoja").addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
+  $("#libroHoja").addEventListener("touchend",e=>{
+    if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>60){ e.preventDefault(); paso(dx<0?1:-1); }
+  });
+  addEventListener("keydown",e=>{
+    if($("#pLibro").hidden||$("#libroVisor").hidden) return;
+    if(e.key==="ArrowRight") paso(1); else if(e.key==="ArrowLeft") paso(-1);
+  });
+  $("#libroQuitar").addEventListener("click",async()=>{
+    if(!confirm("¿Quitar el libro de este dispositivo? Habrá que elegir el archivo otra vez para leerlo.")) return;
+    parar(); try{ await op("readwrite",s=>s.clear()); }catch(e){}
+    marca(false); cargado=false; zip=null; indice=null; libro=null;
+    for(const u of urls.values()) u.then(x=>x&&URL.revokeObjectURL(x)).catch(()=>{});
+    urls.clear();
+    $("#libroAdultos").open=false; abrirLibro({volver:volverA});
+  });
+
+  return { abrir:abrirLibro, guardado, get pagina(){ return i; }, get libro(){ return libro; }, get auto(){ return auto; } };
+})();
+
+/* ================== ARRANQUE ================== */
+$("#sonido").addEventListener("click",()=>{
+  Voz.on=!Voz.on;
+  $("#sonido").textContent=Voz.on?"🔊":"🔇";
+  $("#sonido").setAttribute("aria-pressed",String(Voz.on));
+  $("#sonido").setAttribute("aria-label",Voz.on?"Silenciar voz y sonidos":"Activar voz y sonidos");
+});
+$("#btnInstr").addEventListener("click",()=>{ audio(); dice(FR.instrucciones); });
+$("#btnLibro").addEventListener("click",()=>{ audio(); sClic(); Libro.abrir(); });
+$("#btnResumen").addEventListener("click",()=>{ audio(); sClic(); abrir(iHistoria); });
+$("#btnVolver").addEventListener("click",()=>{ calla(); pintaInicio(); pantalla("pInicio"); });
+$("#btnRepetir").addEventListener("click",()=>{ calla(); abrir(mi); });
+$("#borrar").addEventListener("click",()=>{ if(confirm("¿Borrar el avance y empezar la cuncuna de nuevo?")){ prog={}; guarda(); pintaInicio(); } });
+pintaInicio();
+window.__prueba={MISIONES,PARTES,Libro,get M(){return M},get idx(){return idx},get ord(){return ord},set voz(v){Voz.on=v}};
+</script>
+<!-- selva:js -->
+<script id="selva-js">
+/* ==========================================================================
+   SELVA v2 · comportamiento común
+   1. Guarda el progreso (veces jugada y mejor puntaje) para que la portada
+      muestre las estrellas ganadas. Solo en este dispositivo, sin internet.
+   2. Si ya hay estrellas en la ronda, "Inicio" pregunta antes de salir.
+   3. Hace saltar el contador cuando se gana una estrella.
+   4. Etiqueta los botones que solo tienen un ícono.
+   ========================================================================== */
+(function(){
+  var CLAVE = "aprendo:progreso";
+  var ruta = decodeURIComponent(location.pathname).replace(/^.*?(\d+-basico\/)/, "$1");
+  var $ = function(s){ return document.querySelector(s); };
+
+  function estrellas(){
+    var el = $("#puntaje, #cuenta");
+    var m = el && el.textContent.match(/\d+/);
+    return m ? +m[0] : 0;
+  }
+  function registrar(){
+    var d = {};
+    try{ d = JSON.parse(localStorage.getItem(CLAVE)) || {}; }catch(e){}
+    var r = d[ruta] || { veces:0, mejor:0 };
+    r.veces++;
+    r.mejor = Math.max(r.mejor || 0, estrellas());
+    r.ultima = new Date().toISOString().slice(0, 10);
+    d[ruta] = r;
+    try{ localStorage.setItem(CLAVE, JSON.stringify(d)); }catch(e){}
+  }
+
+  /* 1. fin de la actividad: pantalla #final (juegos) o #pFinal (misiones) */
+  var fin = $("#final, #pFinal");
+  if(fin){
+    var visto = false;
+    new MutationObserver(function(){
+      var ve = fin.classList.contains("activa") || (fin.id === "pFinal" && !fin.hidden);
+      if(ve && !visto){ visto = true; setTimeout(registrar, 400); }
+      if(!ve) visto = false;
+    }).observe(fin, { attributes:true, attributeFilter:["class", "hidden"] });
+  }
+  /* presentaciones: cuenta como vista al llegar a la última diapositiva */
+  var cont = $("#contador");
+  if(cont && !fin){
+    var vista = false;
+    new MutationObserver(function(){
+      var p = cont.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if(p && p[1] === p[2] && !vista){ vista = true; registrar(); }
+    }).observe(cont, { childList:true, characterData:true, subtree:true });
+  }
+
+  /* 2. confirmar antes de salir a mitad de una ronda */
+  function enRonda(){
+    return !!$("#juego.activa, #ensayo.activa, #pJuego:not([hidden])") && estrellas() > 0;
+  }
+  var dlg = null;
+  function preguntarSalida(destino){
+    if(!window.HTMLDialogElement){ location.href = destino; return; }
+    if(!dlg){
+      dlg = document.createElement("dialog");
+      dlg.className = "selva-dialogo";
+      dlg.innerHTML =
+        '<div class="selva-dialogo-emo" aria-hidden="true">🏠</div>' +
+        '<h2>¿Quieres salir?</h2>' +
+        '<p>Si sales ahora, se pierden las estrellas de esta ronda.</p>' +
+        '<button class="selva-seguir" value="seguir">▶️ Seguir jugando</button>' +
+        '<button class="selva-salir" value="salir">Salir</button>';
+      dlg.addEventListener("click", function(e){
+        var b = e.target.closest("button");
+        if(!b) return;
+        dlg.close();
+        if(b.value === "salir") location.href = dlg.dataset.destino;
+      });
+      document.body.appendChild(dlg);
+    }
+    dlg.dataset.destino = destino;
+    dlg.showModal();
+    try{
+      if(window.speechSynthesis){
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance("¿Quieres salir? Si sales ahora, se pierden las estrellas de esta ronda.");
+        u.lang = "es-ES"; speechSynthesis.speak(u);
+      }
+    }catch(e){}
+    dlg.querySelector(".selva-seguir").focus();
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href$="index.html"]');
+    if(!a || !enRonda()) return;
+    e.preventDefault();
+    preguntarSalida(a.href);
+  }, true);
+
+  /* 3. el contador salta al ganar una estrella */
+  var pts = $("#puntaje");
+  if(pts){
+    var antes = estrellas();
+    new MutationObserver(function(){
+      var ahora = estrellas();
+      if(ahora > antes){
+        pts.classList.remove("salta"); void pts.offsetWidth; pts.classList.add("salta");
+      }
+      antes = ahora;
+    }).observe(pts, { childList:true, characterData:true, subtree:true });
+  }
+
+  /* 4. etiquetas para lectores de pantalla */
+  var nombres = { btnGeneral:"Ver todas las diapositivas", btnPantalla:"Pantalla completa", btnVoz:"Voz", sonido:"Voz y sonidos" };
+  Object.keys(nombres).forEach(function(id){
+    var b = document.getElementById(id);
+    if(b && !b.getAttribute("aria-label") && !/[a-záéíóú]{3}/i.test(b.textContent)) b.setAttribute("aria-label", nombres[id]);
+  });
+  /* el iPhone no permite pantalla completa en páginas web: se oculta el botón */
+  var d = document.documentElement;
+  if(!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) d.classList.add("selva-sin-pantalla-completa");
+})();
+</script>
+<!-- /selva:js -->
+</body>
+</html>
